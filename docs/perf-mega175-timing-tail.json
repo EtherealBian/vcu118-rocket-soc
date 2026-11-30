@@ -1,0 +1,86 @@
+{
+  "scope": "Four-file candidate ChipTop, two Sv39 user-state snapshots, rounds 23993..24000 only. External behavioral RAM and cold microarchitecture on entry; no full 24000-round RTL run, board performance or timing closure.",
+  "first_round": 23993,
+  "last_round": 24000,
+  "same_cycles_and_bytes_as_recovery": true,
+  "qemu_only_full_24000_crcfinal": {
+    "performance": "0x4983",
+    "validation": "0xeb93"
+  },
+  "physical_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "short_inputs_sha256": "57ec2d6c10cd4622f1c9056105e156a3485bdb14b226615b680ae50628ffa68a",
+  "verilator_sha256": "7276ac7090bc151d8366e120f108dc1b8ef4bc76bb66af051206a90fe165a462",
+  "object_sha256": {
+    "VChipTop__ALL.a": "d8e957af3093d857743868236e77b34837309f637e682d268fc145f17d35d77a",
+    "VChipTop___024root.h": "becec607fae96d55c1ae0794f4cb0c7cf837a64a0634e09b8b50b6a1890ba7dc",
+    "verilated.o": "2c3ba69e92629c65c1022ac91fc9065b6ba0c3dfacc78097a5620101cd687902",
+    "verilated_threads.o": "a7f51711612d60da9b567a6d6bd6f167e42c26c620e38252683ec1c9a98fbeb7"
+  },
+  "translation_sha256": "730a9889a28e536ad70520cdcd4a1d19d72c6fa9091d1cde89d868d1263df8ed",
+  "top_header_sha256": "427266f9b8e0353d2f5eb8579d1534194afd99d437f54260a19dd7f51e438946",
+  "elf_sha256": "61f7c4579b762f86d7d7dc93d4c385d08e50248f3dd6a8a9105fd5e88b58886a",
+  "short_control_sha256": "ce0ef1171c7b0077282602c5c97230d03850b71c350c6c9ddcdf0b7ebcb5a456",
+  "stock_tail_inputs_sha256": "2f92fab6bf21fffb9ef301b78b106912b177b659e6b1d5e632066493864796a7",
+  "reference_tail_model_sha256": "1a0732ff6413ad2a869a8427d067ac993798c45d22dec925450a4b3d9f307285",
+  "tail_observer_sha256": "6e2837bed09c3ec531b9eb1c7b80d4fc546a4977c526aa372d881a50a273f97f",
+  "capture_sha256": {
+    "performance": {
+      "mem.bin": "8cb2ba85ae52a8ac0f925113a7776ff1f90cbb6abf86584ec27ebb0f74179b07",
+      "prefix.frame": "f9acf3a4ac69c7a6e28bd48ac2576332558f3c40271bf1e9f89a16dbe8533e1a",
+      "in.json": "457e7676e44800422a1e020da2ae900c4186a5f6bc9df4d85b48b51aedf84d38",
+      "out.json": "890d5327acfd844f87a23a05c3c5579aca04985b6ba5cc3df478802aea16cec2",
+      "tail8.pcs": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99"
+    },
+    "validation": {
+      "mem.bin": "713ffd818508a22a783c1259f180775d4f7e40487a529c5ab45c653d0a332185",
+      "prefix.frame": "f9acf3a4ac69c7a6e28bd48ac2576332558f3c40271bf1e9f89a16dbe8533e1a",
+      "in.json": "c4cb58e9fa4db87f329544aa3d0970257ac61023f5cdc2993bd5a8d134b4cc1a",
+      "out.json": "59f9b83d6bc476c7178b55d681db3b0220e21cce598da020fc2bcba8a98b54ca",
+      "tail8.pcs": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9"
+    }
+  },
+  "full_guest_uart_sha256": "fe2403d93ee15f53f3add9a59defcec491ff65dcb0230275f122fc3568b8eda2",
+  "tail_model_sha256": "f1a138a909712062c8e89e000fe97ffa4f5a92bfd7d1119deac4777b898e9994",
+  "results": {
+    "performance": {
+      "user_window_instructions": 2695170,
+      "ordered_pc_sha256": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99",
+      "by_round_cycles": [
+        171156,
+        161607,
+        160435,
+        159660,
+        159338,
+        158582,
+        158718,
+        158553
+      ],
+      "user_window_cycles": 1288049,
+      "evidence_sha256": {
+        "events": "2010457ba30b05972999fddd3932c832c306c7fda7555ab9bb9bb1b4287ff16e",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99"
+      }
+    },
+    "validation": {
+      "user_window_instructions": 2698341,
+      "ordered_pc_sha256": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9",
+      "by_round_cycles": [
+        172558,
+        162724,
+        161416,
+        160696,
+        160263,
+        160230,
+        159419,
+        159147
+      ],
+      "user_window_cycles": 1296453,
+      "evidence_sha256": {
+        "events": "2d603d768cbc7485437f4e4b08c57ae5f3d3eadea059f4a3eba7d3a0c8b5860c",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9"
+      }
+    }
+  }
+}

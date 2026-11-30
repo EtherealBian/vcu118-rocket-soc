@@ -52,3 +52,21 @@ done
 | 验证种子 | 2,698,341 | 1,296,453 | 8 轮均为 0 周期 |
 
 两组均逐条匹配独立 QEMU 参考的 PC 顺序，并通过出口寄存器和内存检查。这表明恢复版在这两个**末段窗口**未改变执行结果或周期，不是整个 24,000 轮都在 RTL 上执行，更不是速度提高。归档中的 `0x4983` 和 `0xeb93` 仍只来自完整的 QEMU 来宾运行；模型周期不换算成板上分数。
+
+## 四文件整机候选：24,000 轮目标的最后八轮
+
+在实际进行 175 MHz 实现的四文件设计上，复用了之前已核验的 `ChipTop` 对象，重新链接末八轮观察程序。不是再次执行原四轮测试：从 **23,993 轮开始处**的 Sv39 用户态快照进入，到第 **24,000 轮结束**退出。两套种子分别核对了进出快照、寄存器、内存、观察程序、严格 ELF 和链接对象；译码来源必须与正在实现的物理清单一致。
+
+| 独立的 RTL 用户态窗口 | 性能种子 | 验证种子 |
+|---|---:|---:|
+| 八轮退休指令数 | 2,695,170 | 2,698,341 |
+| 八轮模型周期 | 1,288,049 | 1,296,453 |
+| 逐轮周期相对恢复版 | 八轮均相同 | 八轮均相同 |
+
+全部退休 PC 的顺序、模型事件和 UART 终态记录逐字节与已归档的恢复版一致。[结果与输入指纹](perf-mega175-timing-tail.json)。四轮的计数/观察记录、截短或篡改的退休轨迹、保持总周期不变但移了一拍的中间轮界，以及残缺 UART 均被拒绝。**它不是从第 1 轮连续跑到第 24,000 轮，也不是板测。** 结果中的 `0x4983` 和 `0xeb93` 是同一完整 QEMU 来宾作业的 final CRC，仅用于绑定参照，不宣称来自本次 RTL 尾部窗口。
+
+```text
+python3 -B scripts/test-mega-timing-pair-tail.py run PHYSICAL_KIT TRANSLATED_KIT VERIFIED_SHORT_RUN VERILATOR ELF TAIL_GUEST TAIL_ORACLE STOCK_TAIL RECOVERY_TAIL FRESH_SIBLING
+python3 -B scripts/test-mega-timing-pair-tail.py review PHYSICAL_KIT TRANSLATED_KIT VERIFIED_SHORT_RUN VERILATOR ELF TAIL_GUEST TAIL_ORACLE STOCK_TAIL RECOVERY_TAIL FRESH_SIBLING
+python3 -B scripts/test-mega-timing-tail-controls.py TRANSLATED_KIT VERIFIED_SHORT_RUN VERILATOR TAIL_GUEST TAIL_ORACLE STOCK_TAIL FRESH_SIBLING
+```
