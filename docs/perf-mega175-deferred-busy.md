@@ -34,3 +34,33 @@ python -B scripts/review-mega-saved-placement.py PLACED_REFERENCE_DCP FRESH_REPO
 python3 -B scripts/test-mega-deferred-busy.py TIMING_PAIR_KIT FRESH_PROOF YOSYS
 python -B tests/test_build_deadline.py
 ```
+
+## 四条快唤醒线确实变短后，局部最慢路径移到哪里？
+
+在同型号 `xcvu9p-flga2104-2L-e`、同一 5.714 ns 下，将原忙表和直接读口候选分别综合、布局、布线了一次。169 个输入寄存器和 8 个读出寄存器相同，只保留这些测量边界，不限制内部逻辑。两案均完整布通：原版 1,591/1,591 个可布网络，候选 1,750/1,750 个。**这是忙表周围的一小段，不含产生晚唤醒信号的上游逻辑、实际 CPU 时钟树或跨 SLR 走线。**
+
+| 同条件、一次布局布线 | 原版 | 延后快唤醒解码 + 直接读口 |
+|---|---:|---:|
+| 快速有效位 → 表内，最差建立路径的数据延时 | 2.515 ns | 0.470 ns |
+| 快速目的号 → 表内，最差建立路径的数据延时 | 2.616 ns | 0.588 ns |
+| 表内寄存器 → 表内寄存器，最差建立路径的数据延时 | 1.593 ns | 2.428 ns |
+| 表内寄存器 → 读口捕获，最差建立路径的数据延时 | 1.857 ns | 2.434 ns |
+| 局部整体 WNS / WHS | +3.079 / +0.068 ns | +3.169 / +0.047 ns |
+| CLB LUT / 寄存器（含测量边界） | 1,463 / 305 | 1,548 / 369 |
+
+4 个有效位和 28 个目的号位逐一比，各自到表内的最差建立余量均改善。整体建立余量却只增加 **0.090 ns**：原来最差是快速端口 2 的 `pdst[2]` 到忙表 48 号；改后是**慢速端口 3** 的 `pdst[6]` 到基值 54 号，仍有 3 层逻辑，数据延时 2.524 ns。不是把原来的约 2 ns 全加在全设计余量上。完整输出列出每条快输入的独立结果、反馈和读路径，也保留了多用的 85 个 LUT、64 个寄存器及保持余量的减少。[已布线对照、检查点和报告指纹](perf-mega175-busy-boundary-routed.json)。
+
+每个方案采用独立进程执行 `synth_design + opt_design`、`place_design`、`route_design`。检查点的 SHA-256、原生命令、编译器读到的模块文件、阶段顺序、实际时钟/器件与运行时间均核对。逐案检查 67 个路径查询，19 个原生明细交叉核对起终点、逻辑层、数据延时和余量；明细中的数据网线必须是 `routed`，两端时钟是同一个 OOC 输入 `clk`，未指定 `HD.CLK_SRC`。无时钟或未约束的内部端点均为 0；169 个输入、8 个输出没有外部 I/O delay，不当作板级签核。错接源位/读口、篡改延时、换案、用错误阶段的 DCP，以及把估计网线写入布线报告等八个负控均被拒绝。
+
+这项局部任务为整机综合预留了内存，不修改整机进程。最初候选综合报工具支持文件不可读而退出，没有使用失败输出；随后确认安装文件实际可读，在新目录重新收集。原版已完成的综合不重做。局部进程的提交内存上限不超过 5 GiB，原版初次综合的上限为 4,200 MiB；均单线程、同版本、同约束及同一套物理指令，未放宽全机内存保护。记录不能证明初次失败的根因。
+
+**取舍：保留为独立的第五个 RTL 改动，不替换运行中的整机。** [另行封存的回归输入](perf-mega175-busy-followon.json)与已在综合的四文件设计相较只替换 `RenameBusyTable.sv`。已启动新整核模型的两种用户态快照对照；启动回归不等于回归通过。是否值得再做整机物理实现，要看当前设计自己的布线路径是否仍通过被缩短的快唤醒端口。
+
+```text
+python -B scripts/run-mega-busy-boundary.py TIMING_PAIR_KIT FRESH_RUN VIVADO_BAT ABSOLUTE_DEADLINE_WITH_OFFSET
+python -B scripts/review-mega-busy-boundary.py TIMING_PAIR_KIT FRESH_RUN
+python -B scripts/test-mega-busy-boundary-review.py TIMING_PAIR_KIT FRESH_RUN FRESH_RUN
+# 两个方案分目录运行时，指定 --cases stock 或 --cases direct_reads；审查可传 --candidate-root。
+python -B scripts/prepare-mega-busy-followon.py TIMING_PAIR_KIT FRESH_BUSY_KIT
+python3 -B scripts/test-mega-timing-pair-replay.py run PRIVATE_BUSY_KIT VERIFIED_FOUR_FILE_REPLAY GUEST ELF VERILATOR FRESH_SIBLING --busy-followon
+```

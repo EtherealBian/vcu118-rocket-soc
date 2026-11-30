@@ -1,0 +1,12 @@
+{
+  "scope": "Separate one-leaf change to the four-file timing candidate for validation. No new SoC implementation or board measurement.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "candidate_sha256": "557385371861ee00ac58cbc3d16ccc94d77cdc80341e3f7971137f55e25449c0",
+  "sealed_members": 589,
+  "ordered_hdl": 549,
+  "sources_f_sha256": "6aa36414a276880c092dd8a9eb63aed3a5c98433318bb0c44e3e41a32281b0a7",
+  "changed": {
+    "rtl/RenameBusyTable.sv": "d207066f1c4b51609fbf9b097a798ba1b77411c10cc6b4bea80fc1bb5d89cb42"
+  },
+  "routed_cut_dcp_sha256": "595d04d93441656170af05ef94f6a173fb985fee67b1423a4bef9cb99cc61191"
+}

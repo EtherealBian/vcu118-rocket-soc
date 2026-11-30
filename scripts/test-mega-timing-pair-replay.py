@@ -9,8 +9,10 @@ import subprocess
 HERE=Path(__file__).resolve().parent
 R=runpy.run_path(str(HERE/'test-mega-recovery-fullcore.py'));F=R['F'];need,h,doc=R['need'],R['h'],R['doc']
 
-def execute(mode,kit,control,guest,elf,vt,out):
+def execute(mode,kit,control,guest,elf,vt,out,followon=False):
     ref=doc('perf-mega175-timing-pair.json');old=doc('perf-mega175-recovery-fullcore.json'); gold=doc('perf-strict-user-window.json'); matched=doc('perf-strict-user-lvt.json')
+    if followon:
+        ref=doc('perf-mega175-busy-followon.json');old=doc('perf-mega175-timing-replay.json');need(ref['base_sha256']==old['candidate_sha256'],'not the paired full-core control')
     need(h(kit/'CANDIDATE.sha256')==ref['candidate_sha256'] and len(R['I']['seals'](kit))==589,'wrong candidate physical inputs')
     need(h(vt/'bin/verilator_bin')==F['VERILATOR'] and h(elf)==old['elf_sha256']==gold['elf_sha256'],'wrong executable or tool')
     need(json.loads((control/'result.json').read_bytes())==old and h(control/'inputs.json')==old['inputs_sha256'],'wrong recovery comparison')
@@ -38,4 +40,4 @@ def execute(mode,kit,control,guest,elf,vt,out):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('mode',choices=['run','review'])
     for n in ('kit','control','guest','elf','verilator','out'):ap.add_argument(n,type=Path)
-    a=ap.parse_args();execute(a.mode,*(p.resolve(strict=True) for p in (a.kit,a.control,a.guest,a.elf,a.verilator)),a.out.resolve())
+    ap.add_argument('--busy-followon',action='store_true');a=ap.parse_args();execute(a.mode,*(p.resolve(strict=True) for p in (a.kit,a.control,a.guest,a.elf,a.verilator)),a.out.resolve(),a.busy_followon)
