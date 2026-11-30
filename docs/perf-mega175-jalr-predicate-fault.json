@@ -1,0 +1,19 @@
+{
+  "scope": "Actual lane-0 prediction and returned target in binary logic. A deliberate mutant feeds a prediction-derived carry into the returned address. No board or timing result.",
+  "source_proof_sha256": "ccb68b6ba9beffcf8fa53af33d28413486291cc2dc549a43afd9feacd1de4809",
+  "mutant_source_sha256": "0a8756c73ac58296f5d304ce8889f484d05469d5d95d0f443292961e4113b204",
+  "directed_wrapper_sha256": "2a4a7784f418dfa47ff0e6d7d9e63eb3c4d266e09da115dfdc5433cd00751eff",
+  "proofs": {
+    "prediction_alone": "proved",
+    "all_changed_outputs": "counterexample",
+    "minus_one_predicted_zero": "proved"
+  },
+  "example": {
+    "rs1_hex": "0",
+    "immediate": -1,
+    "predicted_pc_hex": "0",
+    "mispredicted_in_all_three": true,
+    "correct_return_40b": "fffffffffe",
+    "incorrect_return_40b": "7ffffffffe"
+  }
+}

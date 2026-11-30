@@ -1,0 +1,47 @@
+{
+  "scope": "Elaborated but not mapped. Exact lane-0 JALR predicate/returned-target comparison with both real target registers retained, in the four-ALU/B1/cache/LSU cut. Arbitrary two-state SAT; unplaced xcup primitive depths only, no device timing or board claim.",
+  "base_physical_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "segmented_kit_sha256": "77cd6109cbd74c369ee10ff77ee7040b29d679327f9657a36fa2b0f7fe5995c0",
+  "baseline_lower_sha256": "d21c9b1a042de0186c61de0481c1fab5c8d5c8a3cb1d4dde6f72133b248efc21",
+  "execution_results_and_original_b1_bits": 71,
+  "observed_target_bits_each_clock": 40,
+  "reused_sat_log_sha256": {
+    "all-sign-ext": "aaeb9ec350c48dee42df73e155c396528b18735f4cc7a88cff933d8ba3894e58",
+    "wrap_plus": "497ad86a50c3cfe29b6997ed9bf14e1d4dad2abaef962bac4fa0087246a09d44",
+    "wrap_minus": "a81d643cb6b51f204fba3bb9b8d90b02bb987df644711a38a9487ba424825b56",
+    "alu-compact_target": "c9401fbb69643d8779c909b86c29e7ac431f42770444ebd71b13859d400b1013",
+    "alu-direct_check": "f86841dfbdb18fb9b3bc74145ed61ab408678223a836436908affc750f2f6a9c",
+    "alu-both": "11524528d182ff620bc093a81f76218b70887ae936af895a65e91ffb57759b3c",
+    "ignore_parity": "cd45b26dea38f53802ab60481b5238e6f9e227213fcf7b4186fe714ce8ed9606",
+    "lose_carry0": "e25cfe456bf351433884e09deb43af94c094b0e898960b8d221a4bdb7affac2d",
+    "wrong_upper_wrap": "751f29220570967df8664ec46404ffebd187a8bada3a3b1c782ff45b17d44d3c"
+  },
+  "mapper_options": null,
+  "external_data_bits": 2667,
+  "formals": {
+    "general_signed_high_and_predicate": "proved",
+    "wrap_plus": "reachable",
+    "wrap_minus": "reachable",
+    "compact_target": "proved",
+    "direct_check": "proved",
+    "both": "proved",
+    "ignore_parity": "counterexample",
+    "lose_carry0": "counterexample",
+    "wrong_upper_wrap": "counterexample"
+  },
+  "derived_alu_sha256": {
+    "segmented": "f1fb210cad94296fea979b1863af1bc33e4f2470361f796e0a73bec602a82951",
+    "compact_target": "c8b6cfe7a0151df4a15d930b95d2e33d7f90844db58fdf6768fbac4534f3f4a6",
+    "direct_check": "a9f6d944df90f9b4744a3f4e297bc49eff8701dd8c952693cc4de4aebc80d99a",
+    "both": "f0ce9d908a9131aac2da613f12f3dd93193995d39be1ae0bce16ec042c83f4a4"
+  },
+  "cut_sha256": {
+    "segmented": "ba19cdcd966d37d4d60a0675fd3e0cf2cafa2f237d4e8f90eb1eb0c05e989c56",
+    "compact_target": "3e037a11492c41e5779056acb93c512d1b543e6e2b5aa9c61ccd39afa2309e97",
+    "direct_check": "a758b85587409255e3549bf30c1892f9f079f54770e580a8ebe82a70792c11ac",
+    "both": "e4cbaa5b093a311634a2d8dcdc7b8fd67bbba7effc76c978b1e09a75a1276878"
+  },
+  "mapping": {},
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09"
+}

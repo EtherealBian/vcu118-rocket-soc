@@ -1,0 +1,20 @@
+{
+  "scope": "Full lane-0 ALU and its real ALU child, actual two target capture equations; directed operands/predictions and controls, not whole-CPU execution or hardware timing.",
+  "segmented_kit_sha256": "77cd6109cbd74c369ee10ff77ee7040b29d679327f9657a36fa2b0f7fe5995c0",
+  "proof_sha256": "ccb68b6ba9beffcf8fa53af33d28413486291cc2dc549a43afd9feacd1de4809",
+  "fixture_sha256": "f5e276003bc6edf188fac2969826c364a5de2fd7c6c728aeea7d8f0fe8e77a26",
+  "target_capture_sha256": "986ac2dfa3ad5a1dbecdd7b537b8673f286fb8a4fe04cf2ed6d235d3400dd263",
+  "coverage": {
+    "cycles": 4192,
+    "good": 96,
+    "single_bit_bad": 3840,
+    "plus_wrap": 4,
+    "minus_wrap": 4,
+    "meta": 256,
+    "wrong_upper": 32,
+    "wrong_parity": 192,
+    "wrong_lowcarry": 156
+  },
+  "iverilog_sha256": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+  "vvp_sha256": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d"
+}

@@ -41,3 +41,5 @@ python3 -B scripts/test-mega-b1-clocked-parent.py KIT NEW_B1 IVL_ROOT VERILATOR_
 python -B scripts/prepare-mega-segmented-branch.py KIT FRESH_FOLLOWON
 python3 -B scripts/test-mega-timing-pair-replay.py run PRIVATE_FOLLOWON VERIFIED_FOUR_FILE_SHORT GUEST ELF VERILATOR FRESH_SIBLING --segmented-b1
 ```
+
+后续把真正返回给 B2 的两级目标寄存器也纳入观察，分别测量预测是否正确与恢复应跳到哪里，见[JALR 预测比较与真实目标的对照](perf-mega175-jalr-return.md)。

@@ -1,0 +1,247 @@
+{
+  "scope": "Only the lane-0 execution JALR/prediction cone with both real BoomCore address captures. B1 producer and D-cache/LSU excluded. Structural xcup depths, not ns.",
+  "segmented_kit_sha256": "77cd6109cbd74c369ee10ff77ee7040b29d679327f9657a36fa2b0f7fe5995c0",
+  "proof_sha256": "ccb68b6ba9beffcf8fa53af33d28413486291cc2dc549a43afd9feacd1de4809",
+  "capture_cut_sha256": "986ac2dfa3ad5a1dbecdd7b537b8673f286fb8a4fe04cf2ed6d235d3400dd263",
+  "cut_sha256": {
+    "segmented": "f924a8641d8d0295d626e882722efd5f60a7aefb0598abf408ffaa40373b80da",
+    "compact_target": "2a7a132463307e151338ffcbe14cf1c31647262c157666d867e1e77e902ec53f",
+    "direct_check": "d341e320fea7c0c9cbd29945f3396fea1e6e72f7894b20a9ed6d4c9454bf8177",
+    "both": "b47b27ca9556c0dea16ee47740aeff23585ecb865f9d17b24fe733c96a084e1a"
+  },
+  "mapper_options": "xcup -nobram -nodram; same for every memory-free case",
+  "mapping": {
+    "segmented": {
+      "cells": {
+        "FDRE": 78,
+        "LUT2": 273,
+        "LUT3": 19,
+        "LUT4": 9,
+        "LUT5": 20,
+        "LUT6": 139,
+        "MUXCY": 169,
+        "MUXF7": 47,
+        "MUXF8": 20,
+        "XORCY": 118
+      },
+      "primitive_depth": {
+        "rs1": {
+          "prediction_miss": 31,
+          "target1_D": 28,
+          "target_high_D": 28,
+          "target_low_D": 22,
+          "second_capture_D": null
+        },
+        "rs2": {
+          "prediction_miss": 17,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "predicted_address": {
+          "prediction_miss": 6,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "immediate": {
+          "prediction_miss": 32,
+          "target1_D": 29,
+          "target_high_D": 29,
+          "target_low_D": 23,
+          "second_capture_D": null
+        },
+        "all_inputs_except_clock": {
+          "prediction_miss": 32,
+          "target1_D": 29,
+          "target_high_D": 29,
+          "target_low_D": 23,
+          "second_capture_D": null
+        },
+        "first_target_q": {
+          "prediction_miss": null,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": 0
+        }
+      }
+    },
+    "compact_target": {
+      "cells": {
+        "FDRE": 78,
+        "LUT2": 233,
+        "LUT3": 15,
+        "LUT4": 9,
+        "LUT5": 9,
+        "LUT6": 168,
+        "MUXCY": 130,
+        "MUXF7": 64,
+        "MUXF8": 28,
+        "XORCY": 67
+      },
+      "primitive_depth": {
+        "rs1": {
+          "prediction_miss": 30,
+          "target1_D": 26,
+          "target_high_D": 26,
+          "target_low_D": 23,
+          "second_capture_D": null
+        },
+        "rs2": {
+          "prediction_miss": 21,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "predicted_address": {
+          "prediction_miss": 7,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "immediate": {
+          "prediction_miss": 31,
+          "target1_D": 27,
+          "target_high_D": 27,
+          "target_low_D": 24,
+          "second_capture_D": null
+        },
+        "all_inputs_except_clock": {
+          "prediction_miss": 31,
+          "target1_D": 27,
+          "target_high_D": 27,
+          "target_low_D": 24,
+          "second_capture_D": null
+        },
+        "first_target_q": {
+          "prediction_miss": null,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": 0
+        }
+      }
+    },
+    "direct_check": {
+      "cells": {
+        "FDRE": 78,
+        "LUT2": 265,
+        "LUT3": 17,
+        "LUT4": 13,
+        "LUT5": 23,
+        "LUT6": 246,
+        "MUXCY": 169,
+        "MUXF7": 84,
+        "MUXF8": 22,
+        "XORCY": 118
+      },
+      "primitive_depth": {
+        "rs1": {
+          "prediction_miss": 18,
+          "target1_D": 28,
+          "target_high_D": 28,
+          "target_low_D": 22,
+          "second_capture_D": null
+        },
+        "rs2": {
+          "prediction_miss": 18,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "predicted_address": {
+          "prediction_miss": 11,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "immediate": {
+          "prediction_miss": 11,
+          "target1_D": 29,
+          "target_high_D": 29,
+          "target_low_D": 23,
+          "second_capture_D": null
+        },
+        "all_inputs_except_clock": {
+          "prediction_miss": 18,
+          "target1_D": 29,
+          "target_high_D": 29,
+          "target_low_D": 23,
+          "second_capture_D": null
+        },
+        "first_target_q": {
+          "prediction_miss": null,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": 0
+        }
+      }
+    },
+    "both": {
+      "cells": {
+        "FDRE": 78,
+        "LUT2": 202,
+        "LUT3": 19,
+        "LUT4": 7,
+        "LUT5": 23,
+        "LUT6": 229,
+        "MUXCY": 130,
+        "MUXF7": 73,
+        "MUXF8": 22,
+        "XORCY": 67
+      },
+      "primitive_depth": {
+        "rs1": {
+          "prediction_miss": 17,
+          "target1_D": 22,
+          "target_high_D": 22,
+          "target_low_D": 21,
+          "second_capture_D": null
+        },
+        "rs2": {
+          "prediction_miss": 17,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "predicted_address": {
+          "prediction_miss": 9,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": null
+        },
+        "immediate": {
+          "prediction_miss": 9,
+          "target1_D": 23,
+          "target_high_D": 23,
+          "target_low_D": 22,
+          "second_capture_D": null
+        },
+        "all_inputs_except_clock": {
+          "prediction_miss": 17,
+          "target1_D": 23,
+          "target_high_D": 23,
+          "target_low_D": 22,
+          "second_capture_D": null
+        },
+        "first_target_q": {
+          "prediction_miss": null,
+          "target1_D": null,
+          "target_high_D": null,
+          "target_low_D": null,
+          "second_capture_D": 0
+        }
+      }
+    }
+  }
+}

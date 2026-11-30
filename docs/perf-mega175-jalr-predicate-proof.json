@@ -1,0 +1,22 @@
+{
+  "scope": "Lane-0 functional proofs only; no physical or mapped timing result.",
+  "segmented_kit_sha256": "77cd6109cbd74c369ee10ff77ee7040b29d679327f9657a36fa2b0f7fe5995c0",
+  "derived_alu_sha256": {
+    "segmented": "f1fb210cad94296fea979b1863af1bc33e4f2470361f796e0a73bec602a82951",
+    "compact_target": "c8b6cfe7a0151df4a15d930b95d2e33d7f90844db58fdf6768fbac4534f3f4a6",
+    "direct_check": "a9f6d944df90f9b4744a3f4e297bc49eff8701dd8c952693cc4de4aebc80d99a",
+    "both": "f0ce9d908a9131aac2da613f12f3dd93193995d39be1ae0bce16ec042c83f4a4"
+  },
+  "formals": {
+    "general_signed_high_and_predicate": "proved",
+    "wrap_plus": "reachable",
+    "wrap_minus": "reachable",
+    "compact_target": "proved",
+    "direct_check": "proved",
+    "both": "proved",
+    "ignore_parity": "counterexample",
+    "lose_carry0": "counterexample",
+    "wrong_upper_wrap": "counterexample"
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64"
+}
