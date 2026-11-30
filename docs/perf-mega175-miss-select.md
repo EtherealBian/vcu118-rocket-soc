@@ -84,3 +84,5 @@ python scripts/review-mega-recovery-synthesis.py "$OLD_LOG" "$OLD_KIT" "$OLD_RUN
 ```
 
 要比较**整机综合原语数**，给相同命令加 `--completed`。两份日志都必须有完整原语表、零错误/零严重告警的综合成功标志、对应检查点生成记录及 `opt` 阶段标志；还会复核 DCP 内的器件、顶层和该构建自己的 MIG XDC 路径。本次抽查时改版仍在 `synth_design`，该模式明确拒绝出数；把旧日志替换到新版位置也被拒绝。没有新版 LUT 占用、时序或板测结论。
+
+截至 2026-11-30，恢复版两份整机检查点已生成，以上审查已按 `--completed` 运行。恢复版的 LUT1–LUT6 原语合计较原版增加 555 个。布局后第一次物理优化未完成，详情见[同一检查点的恢复记录](perf-mega175-routed-recovery.md)。

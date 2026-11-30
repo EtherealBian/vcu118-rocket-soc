@@ -78,3 +78,20 @@ CPU ↔ MIG 的 40 个 Gray 指针位能否定向标记、哪些 CDC 告警仍�
 UART、SD-SPI 和软核 TAP 的十个单向引脚为何引发 `RPBF-3`，以及方向修正的局部综合与反例，见[板级引脚对照](perf-mega175-board-pads.md)。
 
 把队列状态、八个 MSHR、D-cache 响应与 LSU miss 重新连接后的[同拍优化对照](perf-mega175-mshr-ready.md)；含寄存边界内的实际布线和各项取舍，时钟边界不代表整机，不替代本版物理签核。
+
+## 恢复版整机：布局完成过，但能从哪个检查点继续？
+
+2026-11-30 核查 11 月 28 日的原始构建。综合和逻辑优化两个整机 DCP 均完整；检查日志里的实际调用、网表身份和 XDC 来源后，恢复版综合表中 LUT1–LUT6 原语相加为 **454,871**，对照版为 **454,316**，增加 555 个。这不是布局后 LUT 站点占用率。[完整综合表](perf-mega175-synth-lineage.json)；MIG `sys_rst` 例外在恢复版综合网表中已序列化，但不能因此判定其物理复位或 CDC 通过。
+
+原作业的 `place_design -directive Explore` **已正常返回**，当时工具给出的布局后、未布线 WNS 估计为 **−8.388 ns**（175 MHz 目标）。随后的 `phys_opt_design -directive Explore` 记录到 Phase 7 后中断，没有保存 `post_place.dcp`。这不是前文旧版整机的布线 WNS，也没有证据把中断归因于某个工具错误。[中断点、检查点身份和原日志摘要](perf-mega175-interrupted-place.json)。
+
+11 月 30 日使用已核验的 `post_opt.dcp` 在新目录恢复布局。继续执行封存包的 `place.tcl` / `route.tcl`，没有更换 RTL、放松约束、跳过功耗优化或使用旧布线。新驱动在布局器返回后、布局后物理优化返回后各多保存一个检查点；在布线后物理优化前后分别取得时序、约束覆盖、CDC、DRC 等报告。**驱动本身不产生可下载文件**；启动恢复不是布线或签核成功的证据。
+
+同日板卡只读核对：JTAG 单器件链返回 `xcvu9p_0`，SLR0 器件身份与已验板记录吻合；按同一 USB 桥的标准接口找到 FPGA UART，并以 115200 8N1、关闭流控打开。未写串口、未复位、未下载、未写 Flash。配置 DONE 为高不能识别具体软件版本。这不是 BOOM 的板测成绩。
+
+复现：先按[综合来源审查](perf-mega175-miss-select.md)加 `--completed` 保存输出，再在原构建主机运行；`FRESH` 必须不存在。原始日志和 DCP 不分发。
+
+```text
+python -B scripts/review-mega-interrupted-place.py ORIGINAL_OBJ ORIGINAL_VIVADO_LOG COMPLETED_SYNTHESIS_JSON
+vivado -mode batch -source scripts/resume-mega-recovery-opt.tcl -tclargs KIT ORIGINAL_OBJ/post_opt.dcp FRESH
+```

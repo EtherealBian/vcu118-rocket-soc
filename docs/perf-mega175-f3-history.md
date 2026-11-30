@@ -78,3 +78,18 @@ vivado -mode batch -source scripts/implement-mega-f3-registered.tcl -tclargs "$Q
 python3 scripts/review-mega-f3-routes.py "$QUALIFIED" estimate --case "$NAME" "$SYN/$NAME" "$SYN_CONSOLE" "$SYN/$NAME" "$SYN_CONSOLE"
 vivado -mode batch -source scripts/implement-mega-f3-registered.tcl -tclargs "$QUALIFIED" "$ROUTE" "$NAME" from-synth "$SYN/$NAME/synthesized.dcp" "$VERIFIED_SHA256"
 ```
+
+## 从预测方向一直接到 I-cache 的两个实际读地址
+
+旧整机的慢路径既到指令缓存的 bank 0，也到 bank 1。bank 0 在取指地址第 3 位为 1 时还要把行号加一，bank 1 不加。候选把 F3 与回退两个备选 PC 的行地址提前算好，最后用原校正条件选择。SFENCE、外部重定向和补行优先级保持不变；没有加流水级。每个 bank 有八路使用同一个 8 位行号。
+
+| 写法 | 八条预测方向 → bank 0 / bank 1（最长组合原语层数） | → 取指 PC | 边界内组合原语数 |
+|---|---:|---:|---:|
+| 原版 | 39 / 30 | 29 | 1,698 |
+| 仅提前计算行号 | 28 / 28 | 29 | 1,841 |
+| 仅两组前缀 + 历史先比较 | 27 / 18 | 17 | 922 |
+| 前缀、历史先比较 + 提前计算行号 | 18 / 18 | 19 | 1,004 |
+
+同一 Yosys/ABC `xcup` 未布局映射，不是 ns 或 LUT 站点。相比仅改前缀，组合候选把 bank 0 再缩短 9 层，**bank 1 不再改善，PC 增加 2 层，并多用 82 个原语**。将上游实际历史控制连接到 `BoomFrontend`、`ICache` 的地址方程，逐案证明 82 位历史/控制和 63 位下游输出的二态组合等价；另让末级选择位自由取值，独立复核两个行号、PC、标签地址、bank 选择 D 输入。四个故意错误（错接 F3 输入、bank 0 不进位、覆盖补行、忽略高优先级重定向）均有反例。两次在不同目录生成的[完整结果](perf-mega175-fetch-row-select.json)逐字节相同。
+
+此边界不含 RAM 时序、上游目标地址生成及跨 SLR 走线。当前整机恢复作业没有混入这个候选；只有后续物理结果才能决定是否替换。复核：`python3 -B scripts/test-mega-fetch-row-select.py KIT FRESH YOSYS`，`berkeley-abc` 置于 PATH，工具指纹见结果文件。

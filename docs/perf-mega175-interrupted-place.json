@@ -1,0 +1,19 @@
+{
+  "scope": "Original recovery run only. Placement estimate before post-placement optimization; not routed timing, CDC signoff or hardware.",
+  "synth_sha256": "9395ff6143febb86bd044a78112af1e3a285b8d518c595960fc2d847cbccc01e",
+  "opt_sha256": "5df3cc63d45b8ac00810195f62badf0ab6571d653aa6a88b9e21a5a4f46914c1",
+  "original_log_sha256": "f40f6b62741494938c96786af5f3cfac56592a98994acf0e194922abcd1c54ec",
+  "opt_checkpoint_tasks": [
+    [
+      "synth_design",
+      ""
+    ],
+    [
+      "opt_design",
+      "Explore"
+    ]
+  ],
+  "original_placement_wns_estimate_ns": "-8.388",
+  "last_logged_physopt_phase": "7 Critical Cell Optimization",
+  "post_place_checkpoint": false
+}

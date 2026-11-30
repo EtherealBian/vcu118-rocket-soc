@@ -1,0 +1,320 @@
+{
+  "scope": "Two-state combinational cut through both frontend/I-cache ports to 16 real way-address inputs (two unique rows), tag address, bank-select D and PC. F3 target, fallback controls and refill inputs at declared cuts. Primitive depths only, not routed, not timing or CoreMark.",
+  "kit_sha256": "ce0ef1171c7b0077282602c5c97230d03850b71c350c6c9ddcdf0b7ebcb5a456",
+  "source_sha256": {
+    "stock": {
+      "BoomFrontend": "5ba06d634a5d84720501b281b8adb406af68113ff105ef5fa39182077b7c0ffd",
+      "ICache": "784f34988e5efdd48dd06e539c4213185dd11313b2f91575dd39ebd0ccb2e3f8"
+    },
+    "rows": {
+      "BoomFrontend": "fbbc56c2ea002edbd107df8771e05cc93ffc22d33bc57d85a00da87ae80254e3",
+      "ICache": "48099130ecbc8a207135f5b43fdf0b4f2b00a541edc170ca6c6d066ce5ca3f13"
+    },
+    "prefix": {
+      "BoomFrontend": "18d1d3700acf9f6c9b9a4657a6198b7fc497eb117351bfd17dca043b7b0c2421",
+      "ICache": "784f34988e5efdd48dd06e539c4213185dd11313b2f91575dd39ebd0ccb2e3f8"
+    },
+    "prefix_rows": {
+      "BoomFrontend": "6de78a207dc0eed1563aa4b4bd1e4e28e22e8e97b57cdadf7a2c1f1103bbb29a",
+      "ICache": "48099130ecbc8a207135f5b43fdf0b4f2b00a541edc170ca6c6d066ce5ca3f13"
+    }
+  },
+  "cut_sha256": {
+    "addr_stock": "09bab1d2d07536ce5125567d16cfa1a36bc1746b2a83705b8648f881417a4ffb",
+    "joined_stock": "2c19e80f3fe68e0fdff74a339b06145b904d2b10c450bce13e5f5aed3d374beb",
+    "addr_rows": "b315c5119390858e8932eb6cb06c0933d57abf74a95b8d507c01f0b0d2b4801e",
+    "joined_rows": "60be2ae5d19285118a6fa6c70c4922e53ad0ab9a848ad0e7452a6d697670414f",
+    "addr_prefix": "09bab1d2d07536ce5125567d16cfa1a36bc1746b2a83705b8648f881417a4ffb",
+    "joined_prefix": "fbb1f41d5d0e77dcf1f6619eb8d6230b55716ade66be6fb409a8e541b275bd57",
+    "addr_prefix_rows": "b315c5119390858e8932eb6cb06c0933d57abf74a95b8d507c01f0b0d2b4801e",
+    "joined_prefix_rows": "e7ab47c1a251cc9145cdbe001c14b7b3535d9c2fd4bb7f175327517e3e454a38"
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09",
+  "data_way_consumers": [
+    8,
+    8
+  ],
+  "addr_outputs": {
+    "pc": 40,
+    "bank0": 8,
+    "bank1": 8,
+    "tag": 6,
+    "bank_id_d": 1
+  },
+  "upstream_outputs_bits": 82,
+  "proofs": {
+    "addr_rows": "equivalent",
+    "joined_rows": "equivalent",
+    "joined_prefix": "equivalent",
+    "joined_prefix_rows": "equivalent",
+    "swap_sideband": "counterexample",
+    "bank0_no_increment": "counterexample",
+    "refill_loses": "counterexample",
+    "flush_loses": "counterexample"
+  },
+  "mapping": {
+    "addr_stock": {
+      "cells": {
+        "LUT1": 1,
+        "LUT2": 110,
+        "LUT3": 84,
+        "LUT4": 12,
+        "LUT5": 1,
+        "LUT6": 119,
+        "MUXCY": 46,
+        "MUXF7": 25,
+        "MUXF8": 7,
+        "XORCY": 48
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 42,
+          "bank0": 19,
+          "bank1": 18,
+          "tag": 16,
+          "bank_id_d": 8
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 3,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 3,
+          "bank0": 13,
+          "bank1": 5,
+          "tag": 3,
+          "bank_id_d": 3
+        },
+        "late_select": {
+          "pc": 3,
+          "bank0": 13,
+          "bank1": 5,
+          "tag": 3,
+          "bank_id_d": 3
+        }
+      }
+    },
+    "joined_stock": {
+      "cells": {
+        "LUT1": 1,
+        "LUT2": 49,
+        "LUT3": 196,
+        "LUT4": 22,
+        "LUT5": 61,
+        "LUT6": 782,
+        "MUXCY": 46,
+        "MUXF7": 340,
+        "MUXF8": 153,
+        "XORCY": 48
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 43,
+          "bank0": 39,
+          "bank1": 30,
+          "tag": 30,
+          "bank_id_d": 29
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 1,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 3,
+          "bank0": 12,
+          "bank1": 3,
+          "tag": 3,
+          "bank_id_d": 2
+        },
+        "eight_directions": {
+          "pc": 29,
+          "bank0": 39,
+          "bank1": 30,
+          "tag": 30,
+          "bank_id_d": 29
+        }
+      }
+    },
+    "addr_rows": {
+      "cells": {
+        "LUT2": 70,
+        "LUT3": 37,
+        "LUT5": 25,
+        "LUT6": 258,
+        "MUXCY": 53,
+        "MUXF7": 123,
+        "MUXF8": 34,
+        "XORCY": 56
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 42,
+          "bank0": 19,
+          "bank1": 17,
+          "tag": 17,
+          "bank_id_d": 8
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 4,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 4,
+          "bank0": 11,
+          "bank1": 5,
+          "tag": 4,
+          "bank_id_d": 2
+        },
+        "late_select": {
+          "pc": 4,
+          "bank0": 1,
+          "bank1": 5,
+          "tag": 4,
+          "bank_id_d": 2
+        }
+      }
+    },
+    "joined_rows": {
+      "cells": {
+        "LUT1": 1,
+        "LUT2": 47,
+        "LUT3": 178,
+        "LUT4": 33,
+        "LUT5": 44,
+        "LUT6": 878,
+        "MUXCY": 53,
+        "MUXF7": 390,
+        "MUXF8": 161,
+        "XORCY": 56
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 43,
+          "bank0": 28,
+          "bank1": 28,
+          "tag": 29,
+          "bank_id_d": 28
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 1,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 4,
+          "bank0": 13,
+          "bank1": 4,
+          "tag": 3,
+          "bank_id_d": 2
+        },
+        "eight_directions": {
+          "pc": 29,
+          "bank0": 28,
+          "bank1": 28,
+          "tag": 29,
+          "bank_id_d": 28
+        }
+      }
+    },
+    "joined_prefix": {
+      "cells": {
+        "LUT1": 1,
+        "LUT2": 98,
+        "LUT3": 165,
+        "LUT4": 84,
+        "LUT5": 142,
+        "LUT6": 278,
+        "MUXCY": 46,
+        "MUXF7": 51,
+        "MUXF8": 9,
+        "XORCY": 48
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 43,
+          "bank0": 27,
+          "bank1": 18,
+          "tag": 18,
+          "bank_id_d": 17
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 1,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 3,
+          "bank0": 12,
+          "bank1": 3,
+          "tag": 3,
+          "bank_id_d": 2
+        },
+        "eight_directions": {
+          "pc": 17,
+          "bank0": 27,
+          "bank1": 18,
+          "tag": 18,
+          "bank_id_d": 17
+        }
+      }
+    },
+    "joined_prefix_rows": {
+      "cells": {
+        "LUT1": 1,
+        "LUT2": 106,
+        "LUT3": 150,
+        "LUT4": 90,
+        "LUT5": 130,
+        "LUT6": 322,
+        "MUXCY": 53,
+        "MUXF7": 83,
+        "MUXF8": 13,
+        "XORCY": 56
+      },
+      "primitive_depth": {
+        "all": {
+          "pc": 43,
+          "bank0": 18,
+          "bank1": 18,
+          "tag": 19,
+          "bank_id_d": 18
+        },
+        "refill_beat": {
+          "pc": null,
+          "bank0": 1,
+          "bank1": 1,
+          "tag": null,
+          "bank_id_d": null
+        },
+        "external_redirect_or_sfence": {
+          "pc": 4,
+          "bank0": 12,
+          "bank1": 4,
+          "tag": 3,
+          "bank_id_d": 2
+        },
+        "eight_directions": {
+          "pc": 19,
+          "bank0": 18,
+          "bank1": 18,
+          "tag": 19,
+          "bank_id_d": 18
+        }
+      }
+    }
+  }
+}
