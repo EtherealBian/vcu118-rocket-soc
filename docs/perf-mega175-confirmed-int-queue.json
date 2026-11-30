@@ -1,0 +1,67 @@
+{
+  "scope": "Complete 40-slot integer/24-slot memory queues after generic synthesis with actual parent qualifiers. Slot SAT and pin uses only; not placed fanout, whole-core equivalence, routed delay or throughput.",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "proofs": {
+    "both_off": "proved",
+    "miss_inert": "proved",
+    "lane0_still_on": "counterexample",
+    "lane1_still_on": "counterexample",
+    "incoming_poison_not_zero": "counterexample"
+  },
+  "slot_proof_sha256": "1c813212c6abca13980648dc2b4b6bb34a9b65fb2b610762421e4d4f0b78f4d3",
+  "source_sha256": {
+    "integer_queue_and_slot": "bc770d913c2b51a8846e023e94458c5e3dc7855358b41b9cb2de78a12f4c15fb",
+    "memory_queue": "79fb7edd37d8dfd782877b7c8980825fab420a2bec0f688523ceafcee8a97917",
+    "memory_slot": "822d63ca3907ef14e001b7b82f9f38c666d8b17cb296eeb755e65bd45ff832d7"
+  },
+  "all_port_wrapper_sha256": {
+    "confirmed": "051541e9e887d91544d76a1826c16646dce003486be3f2c94231c6239f120cc8",
+    "reference": "d985d8fb1c5d5b81fb64e7aa761dd3e3c6f7c18c9a896c0e0a5f3ab5038bd882",
+    "memory": "660cf46b1d7df8709d619e58e617d4ba0552b8ed28fd5cee324b7021a493e0c9"
+  },
+  "queues": {
+    "confirmed": {
+      "yosys_cells": 28805,
+      "port_count": 456,
+      "output_bits": 810,
+      "direct_generic_input_pin_uses": {
+        "io_ld_miss": 0,
+        "io_spec_ld_wakeup_0_valid": 0,
+        "io_spec_ld_wakeup_1_valid": 0,
+        "io_wakeup_ports_0_valid": 120,
+        "io_wakeup_ports_1_valid": 120
+      },
+      "issue_poison_bits": 8,
+      "constant_zero_issue_poison_bits": 8
+    },
+    "reference": {
+      "yosys_cells": 31264,
+      "port_count": 456,
+      "output_bits": 810,
+      "direct_generic_input_pin_uses": {
+        "io_ld_miss": 159,
+        "io_spec_ld_wakeup_0_valid": 80,
+        "io_spec_ld_wakeup_1_valid": 80,
+        "io_wakeup_ports_0_valid": 120,
+        "io_wakeup_ports_1_valid": 120
+      },
+      "issue_poison_bits": 8,
+      "constant_zero_issue_poison_bits": 0
+    },
+    "memory": {
+      "yosys_cells": 17445,
+      "port_count": 432,
+      "output_bits": 794,
+      "direct_generic_input_pin_uses": {
+        "io_ld_miss": 72,
+        "io_spec_ld_wakeup_0_valid": 48,
+        "io_spec_ld_wakeup_1_valid": 48,
+        "io_wakeup_ports_0_valid": 72,
+        "io_wakeup_ports_1_valid": 72
+      },
+      "issue_poison_bits": 4,
+      "constant_zero_issue_poison_bits": 0
+    }
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64"
+}

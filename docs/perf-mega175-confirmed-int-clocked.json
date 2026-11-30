@@ -1,0 +1,28 @@
+{
+  "scope": "Directed/random 1200-clock differential for disabled speculative integer wakeups: live vs clamped miss. 40 original integer slots and four issue outputs. This is not an equivalence test between speculative and non-speculative scheduling.",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "queue_sha256": "bc770d913c2b51a8846e023e94458c5e3dc7855358b41b9cb2de78a12f4c15fb",
+  "iverilog_sha256": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+  "vvp_sha256": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d",
+  "cases": {
+    "confirmed": {
+      "fixture_sha256": "b857be3ee60e55061b6e590f520802ce7d3c8c857fb413e671132308bff3524c",
+      "issued_lane_samples": 1964,
+      "miss_sensitive_moves": 0,
+      "ordinary_load_wake_input0": 82,
+      "ordinary_load_wake_input1": 72,
+      "external_spec_wake0": 602,
+      "external_spec_wake1": 612
+    },
+    "restore0": {
+      "fixture_sha256": "1e95495013d786483dd01330dc67b504ef4eb4b692355619a9ae5cff2fd91691",
+      "rejected": "QUEUE_CLOCK_MISMATCH",
+      "first_cycle": 4
+    },
+    "restore1": {
+      "fixture_sha256": "22b5207df9654cc6d624c7a3106b2931c66a273e9aeb728e3d39f1ba5a2075c4",
+      "rejected": "QUEUE_CLOCK_MISMATCH",
+      "first_cycle": 1
+    }
+  }
+}

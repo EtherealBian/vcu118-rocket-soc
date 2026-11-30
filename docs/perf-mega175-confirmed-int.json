@@ -1,0 +1,15 @@
+{
+  "scope": "Architectural timing tradeoff candidate inputs only. Both integer issue speculative load-valid inputs disabled; ordinary integer completion, memory queue early wake, and LSU miss/recovery retained. Not a same-cycle transform, synthesis or board result.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "changed": {
+    "rtl/BoomCore.sv": "730b56f2dc68b013ad6ab0046dbd7c3b4cacf9b8b05765a00c438b24f1d2a118"
+  },
+  "original_core_sha256": "815c0140d41682fafa4df0e9cfa6ae7d3138bdb63c6f7d29440b497409218b24",
+  "ordered_hdl": 549,
+  "sources_f_sha256": "6aa36414a276880c092dd8a9eb63aed3a5c98433318bb0c44e3e41a32281b0a7",
+  "sealed_members": 589,
+  "int_early_valids": 0,
+  "mem_early_valids": 2,
+  "ordinary_load_wakeup_channels_per_queue": 2
+}

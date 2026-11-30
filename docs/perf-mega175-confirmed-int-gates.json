@@ -1,0 +1,11 @@
+{
+  "scope": "Explicit post-queue io_lsu_ld_miss gates only: four integer fast wakes + four integer register-read lanes; two memory register-read lanes remain miss-sensitive. No end-to-end timing claim.",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "queue_analysis_sha256": "ec7fd7d55d409da362eba789b27b7b9c7e58b2fc4e5857a6ea9b65f7d86f4711",
+  "cut_sha256": "d336496936c4e8e28355acf413abd066bb9012133c2092f6e13b4f73d3bf41a6",
+  "formal": {
+    "all_eight_integer_gates_equal": true,
+    "independent_memory_lane_witnesses": 2,
+    "unconstrained_integer_poison_negatives": 8
+  }
+}
