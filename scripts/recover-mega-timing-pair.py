@@ -83,13 +83,14 @@ def policy(*,state,rc,i,partial,reports_exist,claimed,reason,now):
     if state=='cutoff' or now>=END:return 'stop_at_cutoff'
     if state=='user_stop':return 'preserve_user_stop'
     if state=='live_or_unconfirmed_exit':return 'preserve_primary'
-    if state not in ('failed','succeeded'):return 'manual_terminal_review'
+    if state not in ('failed','succeeded','corroborated_host_failure'):return 'manual_terminal_review'
     if partial:return 'manual_incomplete_checkpoint_review'
     if reports_exist:return 'inspect_existing_reports'
     if claimed:return 'one_shot_already_claimed'
     if state=='succeeded':return 'manual_terminal_review'
     if i>=3:return 'capture_only' if END-now>=1800 else 'insufficient_capture_window'
-    if rc is None or reason is None:return 'manual_failure_review'
+    if reason is None or (rc is None and state!='corroborated_host_failure'):return 'manual_failure_review'
+    if state=='corroborated_host_failure' and (rc is not None or i!=0 or reason!='pinned_guard_exit_and_native_os_exhaustion'):return 'manual_failure_review'
     return 'route_diagnostic' if END-now>=15300 else 'insufficient_route_window'  # historical Explore route took 3h39; allow margin.
 
 def alive(pid):
@@ -103,15 +104,21 @@ def alive(pid):
     finally:k.CloseHandle(handle)
 
 def inspect(run,driver,guard,*,admitted=False):
-    now=time.time();need(run.resolve(strict=True)==run and driver.resolve(strict=True)==driver and guard.resolve(strict=True)==guard,'foreign or missing directories');p=read(DOC/'perf-mega175-timing-project.json');need(read(driver/'admission.json')==p and h(HERE/'implement-mega-timing-pair.tcl')==p['driver_sha256'],'unmatched primary admission');pid,suffix=recorded(run,driver/'full.log');events=[json.loads(l) for l in (guard/'state.jsonl').read_text().splitlines()];prog=(driver/'progress.txt').read_text(encoding='utf-8');wpid=events[0].get('worker_pid');st,rc=lifecycle(events,prog,alive(pid),alive(wpid) if wpid else False,now);i,partial=accepted_stages(run/'obj',suffix);name=FILES[i];source=run/'obj'/name
+    now=time.time();need(run.resolve(strict=True)==run and driver.resolve(strict=True)==driver and guard.resolve(strict=True)==guard,'foreign or missing directories');p=read(DOC/'perf-mega175-timing-project.json');need(read(driver/'admission.json')==p and h(HERE/'implement-mega-timing-pair.tcl')==p['driver_sha256'],'unmatched primary admission');pid,suffix=recorded(run,driver/'full.log');events=[json.loads(l) for l in (guard/'state.jsonl').read_text().splitlines()];prog=(driver/'progress.txt').read_text(encoding='utf-8');wpid=events[0].get('worker_pid');nl,wl=alive(pid),alive(wpid) if wpid else False;st,rc=lifecycle(events,prog,nl,wl,now);i,partial=accepted_stages(run/'obj',suffix);name=FILES[i];source=run/'obj'/name
     label='PAIR_PRE_FINAL_REPORTS' if i==3 else 'PAIR_REPORTS_COLLECTED_REVIEW_REQUIRED_NO_BIT';rdir=run/'obj'/('review-pre-final' if i==3 else 'review-final');markers=suffix.splitlines();complete=i>=3 and (label in markers or (i==4 and 'PAIR_FINAL_TIMING_FAILED_NO_BIT' in markers)) and all((rdir/n).is_file() and (rdir/n).stat().st_size>0 for n in REPORTS);# A native error can reach stderr but not full.log. Never consume console text
     # from before this exact placement or from another primary output directory.
     if st=='failed' and (driver/'console.txt').is_file():
         cc=(driver/'console.txt').read_bytes();cs=cc.decode('utf-16' if cc.startswith(b'\xff\xfe') else 'utf-8-sig',errors='replace').replace('\r\n','\n');parts=cs.split('\nPAIR_SAVED=placed_before_physopt.dcp\n')
         if len(parts)==2 and (run/'obj'/FILES[0]).as_posix().casefold() in parts[0].casefold():suffix+='\n'+parts[1]
     if st=='failed' and ((rc & 0xffffffff) in (0xc000013a,1223) or re.search(r'(?im)^(?!\s*#).*?(?:cancelled by user|canceled by user|interrupted by user|KeyboardInterrupt).*$',suffix)):st='user_stop'
-    reason=failure_kind(suffix,rc) if st=='failed' else None;decision=policy(state=st,rc=rc,i=i,partial=partial,reports_exist=complete,claimed=(driver/CLAIM).exists() and not admitted,reason=reason,now=now)
-    rec=dict(scope='Recovery decision only, never timing or board signoff.',decision=decision,primary_state=st,source_stage=name,partial_or_unconfirmed=partial,recognized_failure=reason,deadline=CUTOFF,placement_sha256=read(DOC/'perf-mega175-timing-placement.json')['candidate']['checkpoint_sha256']);return rec,source,i,pid
+    reason=failure_kind(suffix,rc) if st=='failed' else None;incident=None
+    if st=='unconfirmed_terminal' and not(nl or wl) and not partial and i==0 and now<END:
+        incident=runpy.run_path(str(HERE/'review-mega-host-exhaustion.py'))['query'](run,driver,guard,pid,nl,wl,now)
+        if incident is not None:st='corroborated_host_failure';reason='pinned_guard_exit_and_native_os_exhaustion'
+    decision=policy(state=st,rc=rc,i=i,partial=partial,reports_exist=complete,claimed=(driver/CLAIM).exists() and not admitted,reason=reason,now=now)
+    rec=dict(scope='Recovery decision only, never timing or board signoff.',decision=decision,primary_state=st,source_stage=name,partial_or_unconfirmed=partial,recognized_failure=reason,deadline=CUTOFF,placement_sha256=read(DOC/'perf-mega175-timing-placement.json')['candidate']['checkpoint_sha256']);
+    if incident is not None:rec['corroborated_incident']=incident
+    return rec,source,i,pid
 
 def verify(run,src,i,pid):
     pre=dcp(run/'obj'/FILES[0],0,run,pid);cur=pre if i==0 else dcp(src,i,run,pid);need(cur['xdc_sha256']==pre['xdc_sha256'],'serialized constraints changed; manual review required');return cur
@@ -126,7 +133,7 @@ def execute(run,driver,guard,out,tool):
     with claim.open('xb') as f:f.write(payload)
     out.mkdir();(out/'admission.json').write_bytes(payload);work=out/'driver';work.mkdir();orig=Path.cwd()
     try:
-        os.chdir(work);cmd=[str(tool),'-mode','batch','-log','diagnostic.log','-nojournal','-source',SCRIPT.as_posix(),'-tclargs',rec['decision'],src.as_posix(),cur['sha256'],(out/'result').as_posix(),(out/'admission.json').as_posix()];code=J['run'](CUTOFF,out/'limit',cmd)
+        os.chdir(work);cmd=[str(tool),'-mode','batch','-log','diagnostic.log','-nojournal','-source',SCRIPT.as_posix(),'-tclargs',rec['decision'],src.as_posix(),cur['sha256'],(out/'result').as_posix(),(out/'admission.json').as_posix()];code=J['run'](CUTOFF,out/'limit',cmd,resource_guard=True)
     finally:os.chdir(orig)
     need(code==0,'diagnostic stopped or failed; no automatic rerun');lg=(work/'diagnostic.log').read_text(errors='replace').splitlines();need(lg.count('FOUR_FILE_DIAGNOSTICS_COLLECTED_NO_BIT')==1 and all((out/'result/reports'/n).is_file() and (out/'result/reports'/n).stat().st_size for n in REPORTS),'incomplete diagnostic capture');need(not list((out/'result').rglob('*.bit')),'unexpected bitstream');summary=review_recovery(out);(out/'diagnostics.json').write_bytes((json.dumps(summary,indent=2)+'\n').encode());print('DIAGNOSTICS_ONLY_NO_BIT_NO_SIGNOFF')
 

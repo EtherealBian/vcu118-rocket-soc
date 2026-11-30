@@ -1,0 +1,28 @@
+{
+  "scope": "Primary implementation stopped, distinct single diagnostic route from its verified placement started. No native exception stack, final timing, bit or board result.",
+  "candidate_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "verified_placement_sha256": "1b14768b5c293550bb80a18e9bf74f78bb1cffe6d15228edb6d40ec9dde69031",
+  "source_stage": "placed_before_physopt.dcp",
+  "primary_ended_utc": "2026-11-30T12:09:01.348994+00:00",
+  "guarded_tree_exit_hex": "0xC00000FD",
+  "native_exit_code": null,
+  "windows_resource_event": 2004,
+  "resource_event_utc": "2026-11-30T12:07:56.526484+00:00",
+  "os_event_commit_headroom_MiB": 255.586,
+  "os_event_original_native_commit_MiB": 51576.16,
+  "same_pid_zero_byte_dump": true,
+  "original_final_log_sha256": "8ee3e12f484b34763d05d9cf08f01275e3d73427abf1c4f44a7c9ef5c6ed37cf",
+  "last_complete_preroute_phase": 11,
+  "in_memory_estimated_wns_ns": "-6.565",
+  "in_memory_estimated_tns_ns": "-464872.486",
+  "last_entered_phase": 12,
+  "diagnostic_omitted_original_before_route": [
+    "phys_opt_design",
+    "power_opt_design"
+  ],
+  "diagnostic_route_directive": "Explore",
+  "diagnostic_native_start_text_sha256": "28c2e391dafb46b40ba4ca0a2943847cda7450af3d7aa1a676459bc806490c50",
+  "diagnostic_driver_sha256": "457e63a04f12d192594f0a6242d26c5de54953a96077061ee2aea41831d93767",
+  "deadline": "2026-12-01T09:00:00+08:00",
+  "max_diagnostic_job_GiB": 40
+}
