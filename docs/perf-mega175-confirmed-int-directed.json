@@ -1,0 +1,13 @@
+{
+  "scope": "Complete integer queue pair. External synthetic stimulus: dispatch at cycle 0, early load indication at 3, optional rejection at 4, ordinary completion at 6. Captures issued at register-read accept boundary, not ROB retirement or workload timing.",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "cases": 16,
+  "accepted_once_per_case": true,
+  "issue_accept_cycles_relative_to_dispatch": {
+    "reference_early_correct": 4,
+    "reference_early_rejected": 7,
+    "confirmed_integer_both": 7
+  },
+  "fixture_sha256": "306cee4cfbb900d783c266af2daa33ecc617fee6c8a3bc31a799d08c4e564233",
+  "queue_sha256": "bc770d913c2b51a8846e023e94458c5e3dc7855358b41b9cb2de78a12f4c15fb"
+}

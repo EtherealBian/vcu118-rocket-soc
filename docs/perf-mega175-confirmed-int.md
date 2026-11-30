@@ -22,3 +22,31 @@ python3 -B scripts/prove-mega-confirmed-core-gates.py FOUR_FILE_KIT CONFIRMED_KI
 python3 -B scripts/test-mega-confirmed-int-clocked.py FOUR_FILE_KIT CONFIRMED_KIT IVL_ROOT FRESH_CLOCKED
 python3 -B scripts/test-mega-confirmed-int-replay.py run FOUR_FILE_KIT PRIVATE_CONFIRMED_KIT FOUR_FILE_SHORT_RUN SHORT_GUEST ELF VERILATOR FRESH_SIBLING
 ```
+
+## 相同指令的实际周期代价
+
+四文件对照及该单文件派生均用同一严格 ELF、单 hart、单上下文、2,000 字节配置。在两个设计中分别重建/复核整核模型。对每个种子取两个独立快照：前四轮，以及从 23,993 轮开始的末八轮。四组的逐条退休 PC、逐轮退休指令数和仿真 UART 终态分别匹配。计时差异则刻意保留，不把本候选误当成同周期等价变换。
+
+| 快照窗口 | 原四文件周期 | 整数仅等正常加载结果 | 增加的周期 | 增幅 |
+|---|---:|---:|---:|---:|
+| 性能，前四轮 | 653,447 | 679,733 | 26,286 | 4.023% |
+| 验证，前四轮 | 657,536 | 684,120 | 26,584 | 4.043% |
+| 性能，最后八轮 | 1,288,049 | 1,341,317 | 53,268 | 4.136% |
+| 验证，最后八轮 | 1,296,453 | 1,349,154 | 52,701 | 4.065% |
+
+两个种子被观察到的 24 个单轮差值均为正。以末八轮性能窗口为例，要抵消该窗口的周期代价，需要的时钟频率比是 `1,341,317 / 1,288,049 ≈ 1.041356`。这是假设相同工作量的收支平衡条件，**不是估计候选 Fmax，也不是把仿真换算成 CoreMark/s**。[前四轮原始证据指纹](perf-mega175-confirmed-int-replay.json) · [末八轮结果与输入绑定](perf-mega175-confirmed-int-tail.json)。末八轮记录内的长跑 final CRC 来自对应 QEMU 来宾，仅用于确认快照来源。
+
+从同一批观测重新统计包含入口/出口桩的整个用户权限区间，四组“无架构退休”的周期分别增加 29,162、34,480、59,766、69,291，这些数字也可能比窗口总增量大，因为其它退休宽度的周期数同时变化。逐组核对了五个宽度桶的周期和、按宽度加权的退休指令差为零，以及窗口外额外周期差（依次 +1、0、0、−1）。这不是缓存缺失次数。[独立计数对照](perf-mega175-confirmed-windows.json)。
+
+为核对一种会产生周期代价的机制，另用完整队列只分发一条阻塞整数操作：第 3 拍给匹配的预测通知，第 6 拍给正常加载完成。预测成功时，对照第 4 拍可被寄存器读接受，候选在第 7 拍才可接受；若第 4 拍取消，对照和候选均在第 7 拍接受。交叉测试两个预测来源、两个源操作数、两个正常完成来源和两种成功/取消情形，16 组各接受一次；错误目的号的提前和正常唤醒均未导致提前接受。[定向试验](perf-mega175-confirmed-int-directed.json)。三拍差距由这组激励规定，不是对所有加载给出的固定代价。
+
+**当前决定：不为它重启主构建。** 已有证据证明它切断了目标整数队列内的显式 miss 使用，但四个工作负载窗口在同一时钟下都付出了约 4% 的周期代价。只有主设计实际布线还受该路径限制且独立物理实现可补偿这一代价时，才考虑采用。首次软件模型翻译在 1,800,000 KiB 进程虚拟内存上限下报告 `std::bad_alloc`；保留失败目录，以此前同类模型使用过的 1,950,000 KiB 上限在新目录单线程成功重建，没有把失败产物当作通过，也未改变 Vivado 主任务、时钟或约束。
+
+```text
+python3 -B scripts/prove-mega-confirmed-int.py FOUR_FILE_KIT CONFIRMED_KIT YOSYS EXISTING_QUEUE_PROOF --check-existing
+python3 -B scripts/test-mega-confirmed-dependent.py FOUR_FILE_KIT CONFIRMED_KIT IVL_ROOT FRESH_DIRECTED
+python3 -B scripts/test-mega-confirmed-int-replay.py review FOUR_FILE_KIT PRIVATE_CONFIRMED_KIT FOUR_FILE_SHORT_RUN SHORT_GUEST ELF VERILATOR CONFIRMED_SHORT_RUN
+python3 -B scripts/test-mega-confirmed-int-tail.py run FOUR_FILE_KIT PRIVATE_CONFIRMED_KIT CONFIRMED_SHORT_RUN VERILATOR ELF TAIL_GUEST TAIL_ORACLE STOCK_TAIL FOUR_FILE_TAIL_RUN FRESH_SIBLING
+# 同一参数将 run 改为 review，重验完整结果；再核对退休宽度：
+python3 -B scripts/compare-mega-confirmed-windows.py FOUR_FILE_SHORT_RUN CONFIRMED_SHORT_RUN FOUR_FILE_TAIL_RUN CONFIRMED_TAIL_RUN TAIL_ORACLE
+```

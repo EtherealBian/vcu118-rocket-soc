@@ -1,0 +1,115 @@
+{
+  "scope": "One RTL snapshot per seed, rounds 23993..24000 inclusive. Both queues keep ordinary wakeup; only early load wake into the integer issue queue is disabled. Not 24,000 consecutive RTL rounds, timing, or board throughput.",
+  "first_round": 23993,
+  "last_round": 24000,
+  "qemu_only_full_24000_crcfinal": {
+    "performance": "0x4983",
+    "validation": "0xeb93"
+  },
+  "physical_candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "control_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "elf_sha256": "61f7c4579b762f86d7d7dc93d4c385d08e50248f3dd6a8a9105fd5e88b58886a",
+  "short_inputs_sha256": "e46fc81660ff7a7f0fa845a35020cc91a6b44f0c141526c473506552e15cfcc3",
+  "tail_control_sha256": "b7c1b2bf188f36b6d5360424ee13f8ccda521e22077471df4972b1d74e661e39",
+  "tail_observer_sha256": "6e2837bed09c3ec531b9eb1c7b80d4fc546a4977c526aa372d881a50a273f97f",
+  "stock_tail_inputs_sha256": "2f92fab6bf21fffb9ef301b78b106912b177b659e6b1d5e632066493864796a7",
+  "object_sha256": {
+    "VChipTop__ALL.a": "e51f056bacd9f5861108cb76400f45914c732042dad6994bab86e98010e439e1",
+    "VChipTop___024root.h": "becec607fae96d55c1ae0794f4cb0c7cf837a64a0634e09b8b50b6a1890ba7dc",
+    "verilated.o": "2c3ba69e92629c65c1022ac91fc9065b6ba0c3dfacc78097a5620101cd687902",
+    "verilated_threads.o": "a7f51711612d60da9b567a6d6bd6f167e42c26c620e38252683ec1c9a98fbeb7"
+  },
+  "translation_sha256": "0f870c83554ce63224287fb8325d7ddf377ba1ddc35e3c5d0ef0f0d0a6735173",
+  "verilator_sha256": "7276ac7090bc151d8366e120f108dc1b8ef4bc76bb66af051206a90fe165a462",
+  "tail_model_sha256": "f9d788b44527e8b13da383e2fb4cbed6a1a0a481bd7ecb3d6ea44f6cd51b579b",
+  "results": {
+    "performance": {
+      "reference_cycles": 1288049,
+      "candidate_cycles": 1341317,
+      "delta_cycles": 53268,
+      "delta_by_round": [
+        6719,
+        6984,
+        6263,
+        6787,
+        6197,
+        6770,
+        6757,
+        6791
+      ],
+      "by_round_reference": [
+        171156,
+        161607,
+        160435,
+        159660,
+        159338,
+        158582,
+        158718,
+        158553
+      ],
+      "by_round_candidate": [
+        177875,
+        168591,
+        166698,
+        166447,
+        165535,
+        165352,
+        165475,
+        165344
+      ],
+      "architectural_instructions": 2695170,
+      "ordered_pc_sha256": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99",
+      "identical_pc_and_uart": true,
+      "frequency_ratio_to_break_even": "1.041356",
+      "evidence_sha256": {
+        "events": "f69916d1110ce061eb7cb3dc5f1422f37db7b097e5f9e3b7e3ad9fca55b0564e",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99"
+      }
+    },
+    "validation": {
+      "reference_cycles": 1296453,
+      "candidate_cycles": 1349154,
+      "delta_cycles": 52701,
+      "delta_by_round": [
+        7972,
+        6326,
+        6722,
+        6384,
+        6240,
+        5910,
+        6667,
+        6480
+      ],
+      "by_round_reference": [
+        172558,
+        162724,
+        161416,
+        160696,
+        160263,
+        160230,
+        159419,
+        159147
+      ],
+      "by_round_candidate": [
+        180530,
+        169050,
+        168138,
+        167080,
+        166503,
+        166140,
+        166086,
+        165627
+      ],
+      "architectural_instructions": 2698341,
+      "ordered_pc_sha256": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9",
+      "identical_pc_and_uart": true,
+      "frequency_ratio_to_break_even": "1.040650",
+      "evidence_sha256": {
+        "events": "8d176eadb2c7a8f54148c68fda81c7bc30014df4b4f5f3bf1f2ad03ea7178ed7",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "scope": "One initial four-round and one final eight-round snapshot per seed. Width histograms cover the enclosing privilege interval (including stub), not cache misses or FPGA timings. No board throughput.",
+  "confirmed_kit_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "reference_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "largest_window_cycle_cost_pct": "4.136",
+  "windows": {
+    "first_four": {
+      "performance": {
+        "reference_window_cycles": 653447,
+        "candidate_window_cycles": 679733,
+        "window_cycle_pct": "4.023",
+        "enclosing_interval_delta_cycles": 26287,
+        "window_delta_cycles": 26286,
+        "outside_window_delta_cycles": 1,
+        "reference_widths_0_to_4": [
+          122682,
+          180025,
+          91781,
+          53114,
+          206084
+        ],
+        "candidate_widths_0_to_4": [
+          151844,
+          175135,
+          93139,
+          53568,
+          206287
+        ],
+        "delta_widths_0_to_4": [
+          29162,
+          -4890,
+          1358,
+          454,
+          203
+        ],
+        "ordered_pc_sha256": "416ac8d959c93fdc7b2c57778b2bfe53488c3b105901127d226f5a3c0fc564c4"
+      },
+      "validation": {
+        "reference_window_cycles": 657536,
+        "candidate_window_cycles": 684120,
+        "window_cycle_pct": "4.043",
+        "enclosing_interval_delta_cycles": 26584,
+        "window_delta_cycles": 26584,
+        "outside_window_delta_cycles": 0,
+        "reference_widths_0_to_4": [
+          116261,
+          193356,
+          89627,
+          57999,
+          200533
+        ],
+        "candidate_widths_0_to_4": [
+          150741,
+          182908,
+          87825,
+          61363,
+          201523
+        ],
+        "delta_widths_0_to_4": [
+          34480,
+          -10448,
+          -1802,
+          3364,
+          990
+        ],
+        "ordered_pc_sha256": "e7a7695d0811ac0b87d007dfecfb7c339135028b8568f08944bbd602b5d4b6e6"
+      }
+    },
+    "final_eight": {
+      "performance": {
+        "reference_window_cycles": 1288049,
+        "candidate_window_cycles": 1341317,
+        "window_cycle_pct": "4.136",
+        "enclosing_interval_delta_cycles": 53268,
+        "window_delta_cycles": 53268,
+        "outside_window_delta_cycles": 0,
+        "reference_widths_0_to_4": [
+          230470,
+          354721,
+          183379,
+          104773,
+          414844
+        ],
+        "candidate_widths_0_to_4": [
+          290236,
+          343124,
+          188357,
+          103616,
+          416122
+        ],
+        "delta_widths_0_to_4": [
+          59766,
+          -11597,
+          4978,
+          -1157,
+          1278
+        ],
+        "ordered_pc_sha256": "9c559a739d84f7d35b6599f9da0351c7fddd9d1844728dd4c7703c71d3c84f99"
+      },
+      "validation": {
+        "reference_window_cycles": 1296453,
+        "candidate_window_cycles": 1349154,
+        "window_cycle_pct": "4.065",
+        "enclosing_interval_delta_cycles": 52700,
+        "window_delta_cycles": 52701,
+        "outside_window_delta_cycles": -1,
+        "reference_widths_0_to_4": [
+          217221,
+          382122,
+          180047,
+          112675,
+          404526
+        ],
+        "candidate_widths_0_to_4": [
+          286512,
+          360881,
+          174199,
+          121730,
+          405969
+        ],
+        "delta_widths_0_to_4": [
+          69291,
+          -21241,
+          -5848,
+          9055,
+          1443
+        ],
+        "ordered_pc_sha256": "50cbbcfe7d9a0f0f5067589c075239700d016dae6164afb24f347c3eae1c88b9"
+      }
+    }
+  }
+}

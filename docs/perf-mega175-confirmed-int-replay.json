@@ -1,0 +1,73 @@
+{
+  "scope": "One four-round user-state snapshot per seed; confirmed-load integer queue vs the four-file reference. Cycle ratio is NOT Fmax, STA or a board score.",
+  "candidate_sha256": "feecd9430e5db52e45636dfeba52f36cf6e86991cebb496a75078cc2a6bd5ba1",
+  "control_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "elf_sha256": "61f7c4579b762f86d7d7dc93d4c385d08e50248f3dd6a8a9105fd5e88b58886a",
+  "control_inputs_sha256": "57ec2d6c10cd4622f1c9056105e156a3485bdb14b226615b680ae50628ffa68a",
+  "candidate_inputs_sha256": "e46fc81660ff7a7f0fa845a35020cc91a6b44f0c141526c473506552e15cfcc3",
+  "model_sha256": "c894b98aba3ed208ac047700d54082ee640ac6c448c8301399f750074f137da9",
+  "results": {
+    "performance": {
+      "reference_cycles": 653447,
+      "candidate_cycles": 679733,
+      "delta_cycles": 26286,
+      "by_round_reference": [
+        171404,
+        161746,
+        160691,
+        159606
+      ],
+      "by_round_candidate": [
+        177907,
+        168284,
+        167030,
+        166512
+      ],
+      "delta_by_round": [
+        6503,
+        6538,
+        6339,
+        6906
+      ],
+      "architectural_instructions": 1347261,
+      "identical_pc_and_uart": true,
+      "frequency_ratio_to_break_even": "1.040227",
+      "evidence_sha256": {
+        "events": "86a4287b01f5bbd8ece63172768ab95f7fe69d5e2ef7a018a786d9ba1b94bbfd",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "416ac8d959c93fdc7b2c57778b2bfe53488c3b105901127d226f5a3c0fc564c4"
+      }
+    },
+    "validation": {
+      "reference_cycles": 657536,
+      "candidate_cycles": 684120,
+      "delta_cycles": 26584,
+      "by_round_reference": [
+        173150,
+        162949,
+        161180,
+        160257
+      ],
+      "by_round_candidate": [
+        180871,
+        169052,
+        167723,
+        166474
+      ],
+      "delta_by_round": [
+        7721,
+        6103,
+        6543,
+        6217
+      ],
+      "architectural_instructions": 1348735,
+      "identical_pc_and_uart": true,
+      "frequency_ratio_to_break_even": "1.040430",
+      "evidence_sha256": {
+        "events": "5581d43ec45dbf814ccee72888d442d77a99d4eecd01d900854abd0cec968884",
+        "uart": "66144f24d734d9eb39e2fd75f5c3aabfb92007c4425be6fb10ef558bdf5fc30c",
+        "pc": "e7a7695d0811ac0b87d007dfecfb7c339135028b8568f08944bbd602b5d4b6e6"
+      }
+    }
+  }
+}
