@@ -95,3 +95,5 @@ UART、SD-SPI 和软核 TAP 的十个单向引脚为何引发 `RPBF-3`，以及�
 python -B scripts/review-mega-interrupted-place.py ORIGINAL_OBJ ORIGINAL_VIVADO_LOG COMPLETED_SYNTHESIS_JSON
 vivado -mode batch -source scripts/resume-mega-recovery-opt.tcl -tclargs KIT ORIGINAL_OBJ/post_opt.dcp FRESH
 ```
+
+下一版把上述取指与加载两条路径的修改放入同一份整机，见[候选工程、构建顺序与验收边界](perf-mega175-timing-pair.md)。其输入与本节正在恢复的对照作业分开。

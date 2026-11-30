@@ -1,0 +1,29 @@
+{
+  "scope": "Generated board project only: no whole-chip synthesis result, STA or board score.",
+  "candidate_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "project": {
+    "project_design_sources": 551,
+    "top_xci_sha256": {
+      "harnessSysPLL/harnessSysPLL.xci": "5c46e5c20221b6b0fdfb426f9ef3c8be861bc9b229ba450b56bbdfc2bf89fc8a",
+      "vcu118mig/vcu118mig.xci": "be47ca3d0594b66ea2d1a1afe97b6ba7bf29f6db512fccb1b02539e4c734bd28"
+    },
+    "selected_file_counts": {
+      ".elf": 3,
+      ".sv": 96,
+      ".v": 13,
+      ".vh": 13,
+      ".vhd": 32,
+      ".xci": 15,
+      ".xdc": 19
+    },
+    "selected_names_and_bytes_sha256": "4b5bfeeb24797c8b14cae2e1fbda7eddcb2a8b3636dedd112100be54b1e9a76f"
+  },
+  "board_constraint_files": [
+    "shell/xilinx/vcu118/constraints/vcu118-master.xdc",
+    "board/chipyard.fpga.vcu118.VCU118FPGATestHarness.Perf175MegaBoomVCU118Config.shell.sdc",
+    "board/chipyard.fpga.vcu118.VCU118FPGATestHarness.Perf175MegaBoomVCU118Config.shell.xdc"
+  ],
+  "private_project_state_sha256": "90fffc429eaa133631cf2bce7b2431fcf7382c7345b118111b606cad51db5762",
+  "private_xpr_sha256": "b298d0f28c559ba6f1758c4bb8bb06c0f47ed0b6a3da91f44736e2449779cdb4",
+  "driver_sha256": "fcbb1a39e4519036b4a3d5ad618dc616a03593eeb8d4a80a8a4efcbac052dbbd"
+}

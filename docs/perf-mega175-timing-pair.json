@@ -1,0 +1,17 @@
+{
+  "scope": "Complete candidate physical inputs only. Not synthesis, routed signoff or hardware.",
+  "base_sha256": "ce0ef1171c7b0077282602c5c97230d03850b71c350c6c9ddcdf0b7ebcb5a456",
+  "backend_kit_sha256": "16cd73557d903199e890ebc97358120d005998719a0d7ca7c0054caf4318d4e3",
+  "candidate_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "sealed_members": 589,
+  "ordered_hdl": 549,
+  "sources_f_sha256": "6aa36414a276880c092dd8a9eb63aed3a5c98433318bb0c44e3e41a32281b0a7",
+  "changed": {
+    "rtl/BoomFrontend.sv": "6de78a207dc0eed1563aa4b4bd1e4e28e22e8e97b57cdadf7a2c1f1103bbb29a",
+    "rtl/BoomMSHR.sv": "700928dccf70f1880ba69631af5acd576bcd0504d3df4b92ca0a55346a2e2afd",
+    "rtl/BoomMSHRFile.sv": "c45149a5c6b807527bd6ab56280b984af1f3c0d56ff6936836dbdc0b061f6318",
+    "rtl/ICache.sv": "48099130ecbc8a207135f5b43fdf0b4f2b00a541edc170ca6c6d066ce5ca3f13"
+  },
+  "frontend_joined_cut_sha256": "e7ab47c1a251cc9145cdbe001c14b7b3535d9c2fd4bb7f175327517e3e454a38",
+  "backend_connected_cut_sha256": "432b2367e35fd99995ac60950855fce42439dd86a1121a5230d77e8756ceb035"
+}

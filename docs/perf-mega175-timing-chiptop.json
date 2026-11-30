@@ -1,0 +1,36 @@
+{
+  "scope": "Full ChipTop elaboration and targeted port checks. No FPGA shell timing, sequential equivalence or board score.",
+  "parser_sha256": "7276ac7090bc151d8366e120f108dc1b8ef4bc76bb66af051206a90fe165a462",
+  "base": {
+    "kit_sha256": "ce0ef1171c7b0077282602c5c97230d03850b71c350c6c9ddcdf0b7ebcb5a456",
+    "parsed_files": 549,
+    "module_definitions": 542,
+    "instantiated_cells": 1364,
+    "elaborated_source_files": 501,
+    "warning_counts": {
+      "TIMESCALEMOD": 146,
+      "WIDTHEXPAND": 68
+    },
+    "frontend_row_ports": 0,
+    "data_way_addresses": 16,
+    "mshr_count": 8
+  },
+  "candidate": {
+    "kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+    "parsed_files": 549,
+    "module_definitions": 542,
+    "instantiated_cells": 1364,
+    "elaborated_source_files": 501,
+    "warning_counts": {
+      "TIMESCALEMOD": 146,
+      "WIDTHEXPAND": 68
+    },
+    "frontend_row_ports": 3,
+    "data_way_addresses": 16,
+    "mshr_count": 8
+  },
+  "all_warning_sites_and_messages_sha256": "12155213657fa4bd4cd10c42165049919161cbaafb3f3764b9a2a0d88fc0f3f7",
+  "hierarchy_sha256": "11ed1bf0ddeebca6be025e2ea7dbb27b764b4930d6f30e7eea83f7c2f871b707",
+  "module_source_map_sha256": "10e61a1228209a0fb517fa81ed3c98ae66ee69098abcb811eee8c0cf62c2fa89",
+  "rejected": "F3 row connected to fallback row"
+}
