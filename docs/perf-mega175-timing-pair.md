@@ -48,3 +48,25 @@ python3 -B scripts/test-mega-timing-pair-replay.py review PRIVATE_PAIR VERIFIED_
 ```text
 python -B scripts/review-mega-pair-synthesis.py BASE_KIT BASE_RUN BASE_LOG TIMING_PAIR_KIT ACTUAL_RUN ACTUAL_LOG APPROVED_INIT VIVADO_INSTALL
 ```
+
+## 175 MHz 整机第一次同阶段布局对照
+
+四文件设计完成 `place_design -directive Explore`，已保存进入显式 `phys_opt_design` **之前**的完整 DCP。以下 WNS/TNS 只取两个 `Fully Placed` 检查点各自内嵌的 QoR 记录，**不是布线后时序**。对照版从已验证的 `post_opt` 重开；四文件版在一个新工程中连续执行。器件、时钟、两线程及指令相同，每个设计只有一次完整的布局样本。不能把差值归因于某个单独 RTL 文件。
+
+| 布局检查点内的估计 | 恢复版对照 | 正在实现的四文件设计 | 四文件减对照 |
+|---|---:|---:|---:|
+| 最差建立余量 WNS | −8.387 ns | **−6.827 ns** | +1.560 ns |
+| 总负建立余量 TNS | −637,985.875 ns | **−503,276.344 ns** | +134,709.531 ns |
+
+布局器在第 4.1.1.3 阶段另打印了 −6.832 ns，之后还有复制和最终清理；不能用这个较早的数替代 DCP 内的 −6.827 ns，也不要求两者相等。对照版以前从 DCP 重开计算得到的 TNS 也不是本表的数据源。两个内嵌摘要均未给出保持余量；空白不是保持通过。新 checkpoint SHA-256 为 `1b14768b5c293550bb80a18e9bf74f78bb1cffe6d15228edb6d40ec9dde69031`。[阶段、运行日志前缀、两个网表指纹和逐 SLR 数据](perf-mega175-timing-placement.json)。
+
+**拥塞位置发生了变化。** 全器件向北的全局拥塞区域尺寸仍为 32×32；逐 SLR 看，对照版 SLR0 为 32×32，四文件版则是 SLR1 为 32×32。向东的长线拥塞区域从 4×4 变成 16×16，而向南从 32×32 降至 1×1。这些是布局器给出的区域尺寸，不是线路数或占用率；不能说所有方向都改善。
+
+**同时观察到的存储器变化属于 D-cache，而非 I-cache。** 在布局器的全局布局物理优化表中，原版 `BRAM Register` 一行是 0；四文件版对 16 个 D-cache RAM 实例各执行了 64 个寄存器的 `pushed out` 操作，共 1,024 个。逐个按实例层次核对 `BoomDuplicatedDataArray`：均为第二个读口（编号 1），覆盖 8 个 way；每个 way 使用两个 64 位半字组成 128 位，共用写入数据。它描述工具将寄存器推出 BRAM 的物理变换，不是增加缓存容量或 CPU 流水级，也没有证据把 1.560 ns 全归功于它。
+
+**当前决定：让同一构建继续物理优化和布线，不上板，不为样本中的拥塞区域加硬约束。** 残余建立缺口仍有 6.827 ns；仅凭这份 QoR 表无法识别改版的最差起终点。待同一设计产生已布线的 CPU 路径和覆盖/CDC/DRC 报告，再决定应改互连、前端或回放逻辑。四文件设计在目标轮数末尾的[独立功能窗口](perf-strict-target-tail.md)已通过，也不替代物理签核。
+
+```text
+python -B scripts/review-mega-pair-placement.py REF_PLACED_DCP REF_LOG FOUR_FILE_PLACED_DCP FOUR_FILE_LOG FOUR_FILE_KIT
+python -B scripts/test-mega-pair-placement-review.py REF_PLACED_DCP REF_LOG FOUR_FILE_PLACED_DCP FOUR_FILE_LOG FOUR_FILE_KIT
+```
