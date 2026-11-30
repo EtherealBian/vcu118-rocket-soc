@@ -1,0 +1,179 @@
+{
+  "scope": "Recovery reference checkpoint before post-placement physopt. Entire-device setup/hold estimates and 160 worst CPU setup endpoints, NOT routed slack or scores for the new candidate.",
+  "checkpoint_sha256": "3ab4ed3d31716a57b6a2356b2996b745378b81641d989df8145b6d618c62dd49",
+  "placed_rda_wns_ns": "-8.387",
+  "reopened_whole_device": {
+    "setup_wns_ns": "-8.387",
+    "setup_tns_ns": "-637885.500",
+    "setup_failing": 139857,
+    "setup_total": 369366,
+    "hold_whs_ns": "-0.395",
+    "hold_ths_ns": "-42.306",
+    "hold_failing": 1072,
+    "hold_total": 368664,
+    "pulse_wpws_ns": "0.143",
+    "pulse_failing": 0
+  },
+  "routable": 496264,
+  "explicit_gaps": 8,
+  "unrouted": 496256,
+  "sampled_endpoints": 160,
+  "last_sample_ns": "-8.249",
+  "by_launch": {
+    "dcache/mshrs/mshrs_5/state_reg[2]/C": 65,
+    "core/brinfos_3_uop_br_tag_reg[4]/C": 64,
+    "core/brinfos_0_valid_reg/C": 31
+  },
+  "by_destination_region": {
+    "core/rename_stage": 93,
+    "frontend/icache": 28,
+    "core/fp_rename_stage": 24,
+    "core/iregfile": 14,
+    "core/mem_issue_unit": 1
+  },
+  "by_destination_subtree": {
+    "core/rename_stage/busytable": 52,
+    "core/rename_stage/freelist": 41,
+    "core/fp_rename_stage/freelist": 24,
+    "core/iregfile/regfile_ext": 14,
+    "frontend/icache/dataArrayB0Way_2": 8,
+    "frontend/icache/dataArrayB0Way_4": 5,
+    "frontend/icache/dataArrayB0Way_0": 5,
+    "frontend/icache/dataArrayB0Way_7": 3,
+    "frontend/icache/dataArrayB0Way_5": 2,
+    "core/mem_issue_unit/io_dis_uops_1_ready_REG_reg": 1,
+    "frontend/icache/dataArrayB0Way_6": 1,
+    "frontend/icache/dataArrayB1Way_1": 1,
+    "frontend/icache/dataArrayB1Way_3": 1,
+    "frontend/icache/dataArrayB1Way_0": 1,
+    "frontend/icache/dataArrayB1Way_6": 1
+  },
+  "first_12_checked": [
+    {
+      "rank": 1,
+      "source": "core/brinfos_0_valid_reg/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[51][7]/D",
+      "slack_ns": "-8.387",
+      "data_ns": "13.995",
+      "logic_ns": "1.404",
+      "estimated_interconnect_ns": "12.591",
+      "levels": 20
+    },
+    {
+      "rank": 2,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[123]/D",
+      "slack_ns": "-8.372",
+      "data_ns": "13.700",
+      "logic_ns": "1.694",
+      "estimated_interconnect_ns": "12.006",
+      "levels": 28
+    },
+    {
+      "rank": 3,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[13]/D",
+      "slack_ns": "-8.363",
+      "data_ns": "13.736",
+      "logic_ns": "1.677",
+      "estimated_interconnect_ns": "12.059",
+      "levels": 28
+    },
+    {
+      "rank": 4,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[63]/D",
+      "slack_ns": "-8.362",
+      "data_ns": "13.729",
+      "logic_ns": "1.694",
+      "estimated_interconnect_ns": "12.035",
+      "levels": 28
+    },
+    {
+      "rank": 5,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[38]/D",
+      "slack_ns": "-8.359",
+      "data_ns": "13.686",
+      "logic_ns": "1.708",
+      "estimated_interconnect_ns": "11.978",
+      "levels": 28
+    },
+    {
+      "rank": 6,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[59]/D",
+      "slack_ns": "-8.356",
+      "data_ns": "13.685",
+      "logic_ns": "1.707",
+      "estimated_interconnect_ns": "11.978",
+      "levels": 28
+    },
+    {
+      "rank": 7,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[23][26]/D",
+      "slack_ns": "-8.346",
+      "data_ns": "14.045",
+      "logic_ns": "1.946",
+      "estimated_interconnect_ns": "12.099",
+      "levels": 32
+    },
+    {
+      "rank": 8,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[79]/D",
+      "slack_ns": "-8.345",
+      "data_ns": "13.713",
+      "logic_ns": "1.690",
+      "estimated_interconnect_ns": "12.023",
+      "levels": 28
+    },
+    {
+      "rank": 9,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[23][32]/D",
+      "slack_ns": "-8.340",
+      "data_ns": "14.048",
+      "logic_ns": "1.813",
+      "estimated_interconnect_ns": "12.235",
+      "levels": 31
+    },
+    {
+      "rank": 10,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[94]/D",
+      "slack_ns": "-8.340",
+      "data_ns": "13.723",
+      "logic_ns": "1.710",
+      "estimated_interconnect_ns": "12.013",
+      "levels": 29
+    },
+    {
+      "rank": 11,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[67]/D",
+      "slack_ns": "-8.340",
+      "data_ns": "13.734",
+      "logic_ns": "1.695",
+      "estimated_interconnect_ns": "12.039",
+      "levels": 28
+    },
+    {
+      "rank": 12,
+      "source": "core/brinfos_3_uop_br_tag_reg[4]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[24]/D",
+      "slack_ns": "-8.340",
+      "data_ns": "13.722",
+      "logic_ns": "1.709",
+      "estimated_interconnect_ns": "12.013",
+      "levels": 29
+    }
+  ],
+  "report_sha256": {
+    "cpu-detail.rpt": "e7993c0b7888aabc0e5da41b751e2ff4f4569098ca38427f26ccc3cd71a4a46e",
+    "cpu-setup.tsv": "4eb2a6e883cb029247df957561fc2afaccd44e0a16240f69e584a440ba97ce99",
+    "route.rpt": "8683d7f76fe0b5c7e8fdf93e07227923c43601b8ef5f8d3a77ed1189e258772f",
+    "timing.rpt": "0531370e8b4136ee65a7e81ba6e44aa61ea13b72808556bb000500589c07c573"
+  }
+}

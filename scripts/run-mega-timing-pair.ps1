@@ -25,7 +25,7 @@ try {
  $proof=Review; [IO.File]::WriteAllText((Join-Path $logDir 'admission.json'),$proof+"`n",$enc)
  if ($ReferencePid) {
    $p=Get-Process -Id $ReferencePid -ErrorAction Stop; $owner=Get-CimInstance Win32_Process -Filter "ProcessId=$ReferencePid"
-   if ($p.ProcessName -ne 'vivado' -or $owner.CommandLine -notmatch 'resume-mega-recovery-opt\.tcl') {throw 'PID is not the specified whole-design reference'}
+   if ($p.ProcessName -ne 'vivado' -or ($owner.CommandLine -notmatch 'resume-mega-recovery-opt\.tcl' -and $owner.CommandLine -notmatch 'inspect-mega-saved-placement\.tcl.+-tclargs\s+capture\s+\S*placed_before_physopt\.dcp(?:\s|$)')) {throw 'PID is not the specified whole-design reference'}
    Note 'WAIT_REFERENCE'; while (!$p.WaitForExit(30000)) {if ([DateTime]::UtcNow -ge $deadline){throw 'reference wait timed out'}}
  }
  Note 'WAIT_CAPACITY'; $ok=0

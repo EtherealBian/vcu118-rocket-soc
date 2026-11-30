@@ -1,0 +1,137 @@
+{
+  "scope": "Integer rename busy table; reset and one-step two-state inductive relational proof. Isolated xcup primitive depth; not placed timing, whole-SoC performance or elimination of other wakeup consumers.",
+  "base_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "production_sha256": {
+    "RenameBusyTable": "80b77e6e5ee1167580bcfc9d97ad3c862e8a4bba9cd807f81cfab478eeb70ba6",
+    "RenameStage": "c7b12c6a22633b8860309dde54f5b0b5efb937228dfdc15471890a667961349a",
+    "BoomCore": "815c0140d41682fafa4df0e9cfa6ae7d3138bdb63c6f7d29440b497409218b24"
+  },
+  "derived_table_sha256": {
+    "deferred": "174503b6bc1987712745b827c3668dfa5e930138e45147c08e904339912963f6",
+    "direct_reads": "d207066f1c4b51609fbf9b097a798ba1b77411c10cc6b4bea80fc1bb5d89cb42"
+  },
+  "late_wakeup_ports": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "logical_state_bits": 128,
+  "read_ports": 8,
+  "proofs": {
+    "deferred": {
+      "collision_nonvacuous": true,
+      "reset": "proved",
+      "step": "proved"
+    },
+    "direct_reads": {
+      "collision_nonvacuous": true,
+      "reset": "proved",
+      "step": "proved"
+    },
+    "wrong_read": {
+      "step": "counterexample"
+    },
+    "wrong_lane": {
+      "step": "counterexample"
+    },
+    "clear_beats_alloc": {
+      "step": "counterexample"
+    },
+    "rebusing_on_reset": {
+      "reset": "counterexample"
+    }
+  },
+  "mapping": {
+    "stock": {
+      "primitive_counts": {
+        "FDRE": 128,
+        "LUT2": 568,
+        "LUT3": 30,
+        "LUT4": 214,
+        "LUT5": 50,
+        "LUT6": 1852,
+        "MUXF7": 153,
+        "MUXF8": 1
+      },
+      "max_levels_to_ff_input_and_read_port": {
+        "fast_valid": [
+          4,
+          null
+        ],
+        "fast_pdst": [
+          4,
+          null
+        ],
+        "register_q": [
+          3,
+          8
+        ],
+        "all_inputs_except_clock": [
+          4,
+          8
+        ]
+      }
+    },
+    "deferred": {
+      "primitive_counts": {
+        "FDRE": 192,
+        "LUT2": 284,
+        "LUT5": 149,
+        "LUT6": 3952,
+        "MUXF7": 1354,
+        "MUXF8": 574
+      },
+      "max_levels_to_ff_input_and_read_port": {
+        "fast_valid": [
+          0,
+          null
+        ],
+        "fast_pdst": [
+          0,
+          null
+        ],
+        "register_q": [
+          6,
+          14
+        ],
+        "all_inputs_except_clock": [
+          4,
+          9
+        ]
+      }
+    },
+    "direct_reads": {
+      "primitive_counts": {
+        "FDRE": 192,
+        "LUT2": 867,
+        "LUT3": 82,
+        "LUT4": 102,
+        "LUT5": 115,
+        "LUT6": 2111,
+        "MUXF7": 197,
+        "MUXF8": 16
+      },
+      "max_levels_to_ff_input_and_read_port": {
+        "fast_valid": [
+          0,
+          null
+        ],
+        "fast_pdst": [
+          0,
+          null
+        ],
+        "register_q": [
+          4,
+          9
+        ],
+        "all_inputs_except_clock": [
+          4,
+          9
+        ]
+      }
+    }
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09"
+}
