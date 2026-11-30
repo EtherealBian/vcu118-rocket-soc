@@ -1,0 +1,29 @@
+{
+  "scope": "Full production integer and floating point free-list modules; seeded related states, no force after initialization, 3200 clocks per module; artificial dispatch/recovery inputs, no board timing or full-chip throughput.",
+  "formal_result_sha256": "048dc5701c44919bd44083efab52df54112ca7e1567cdfa545a7ba7bb9738f99",
+  "core_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "cases": {
+    "RenameFreeList": {
+      "checks": 6400,
+      "colliding_branch_rows": 274,
+      "nonzero_invalid_tag_recoveries": 949,
+      "youngest_clears_nonempty_row": 783,
+      "allocs_in_recovered_set": 287,
+      "known_wrong_alias_differences": 1114,
+      "requested_pdst_values": 127,
+      "fixture_sha256": "f04c6ee87357ab421bcf7c3d01daa29f0b89b89cf66ef2694663c9dfc2ac4799"
+    },
+    "RenameFreeList_1": {
+      "checks": 6400,
+      "colliding_branch_rows": 274,
+      "nonzero_invalid_tag_recoveries": 949,
+      "youngest_clears_nonempty_row": 783,
+      "allocs_in_recovered_set": 287,
+      "known_wrong_alias_differences": 1114,
+      "requested_pdst_values": 127,
+      "fixture_sha256": "f04c6ee87357ab421bcf7c3d01daa29f0b89b89cf66ef2694663c9dfc2ac4799"
+    }
+  },
+  "iverilog_sha256": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+  "vvp_sha256": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d"
+}

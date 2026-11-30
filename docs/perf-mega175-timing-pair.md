@@ -38,3 +38,13 @@ python3 -B scripts/test-mega-timing-pair-replay.py review PRIVATE_PAIR VERIFIED_
 本机实际运行记录（北京时间 2026-11-30）：独立新工程的综合顺序比较已通过；同一已保存工程重开的顺序检查则按预期拒绝。正式候选工作进程已进入等待对照作业的阶段，**未据此记作新综合已经执行**。同时已从该候选的封存输入开始单线程重建整核功能模型。检查点保存点和阻止出 bit 的逻辑还可用独立 Tcl 解释器运行 `scripts/test-mega-timing-flow.tcl` 测试；这个测试不调用布局器，也不是物理验收。
 
 后续：整核两组四轮回归已完成；恢复版布局检查点显示新的重命名忙表路径，四文件改版已进入实际综合。见[布局样本、独立忙表改版与本轮截止策略](perf-mega175-deferred-busy.md)。
+
+## 四文件整机实际综合完成
+
+2026-11-30，Vivado 2024.2 的 `synth_design` 和 `opt_design -directive Explore` 均正常完成，写出了新的整机 `post_synth`、`post_opt` 检查点，随后进入全局布局。审查读取两份 DCP 的完整 ZIP、顶层、器件、工具 build 和原生任务历史；还核对了实际 `full` 调用、生成工程、549 项有序 HDL、767 条模块展开完成记录以及 15 个有序 XDC 解析作用域。与恢复版对应，实际触及的文件中正好四份 RTL 变化、其余 645 份内容一致。
+
+综合表 LUT1–LUT6 原语总数 **454,871 → 452,334（−2,537）**，FDRE **+198**、MUXF7 **+544**、MUXF8 **+129**；RAMB18E2 和 RAMB36E2 仍分别为 17、210 个。[同次综合的资源表和两个检查点指纹](perf-mega175-timing-synthesis.json)。这是综合 primitive 数，不是布局后 CLB 利用率，不等于达频。MIG 复位例外确已写入此综合网表，也不等于 CDC 已签核。当前不能用上一次恢复版布局余量替代四文件设计的时序。
+
+```text
+python -B scripts/review-mega-pair-synthesis.py BASE_KIT BASE_RUN BASE_LOG TIMING_PAIR_KIT ACTUAL_RUN ACTUAL_LOG APPROVED_INIT VIVADO_INSTALL
+```

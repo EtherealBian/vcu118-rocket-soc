@@ -64,3 +64,5 @@ python -B scripts/test-mega-busy-boundary-review.py TIMING_PAIR_KIT FRESH_RUN FR
 python -B scripts/prepare-mega-busy-followon.py TIMING_PAIR_KIT FRESH_BUSY_KIT
 python3 -B scripts/test-mega-timing-pair-replay.py run PRIVATE_BUSY_KIT VERIFIED_FOUR_FILE_REPLAY GUEST ELF VERILATOR FRESH_SIBLING --busy-followon
 ```
+
+后续整核回归已完成：[第五文件候选的独立模型与退休轨迹](perf-mega175-busy-followon-replay.json)。以四文件改版为对照，性能、验证两种用户态快照各四轮。逐轮周期、完整退休 PC 序列、UART 和事件指纹均一致；两种模型的可执行文件指纹不同。这个测试不包含 FPGA 壳、DDR4 物理通路或 24,000 轮连续板测。运行中的仍是四文件整机，没有将第五个文件替进去。参考版中另外 65 个空闲列表端点的[行状态实验](perf-mega175-freelist-overlay.md)是独立分支。

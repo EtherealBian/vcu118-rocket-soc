@@ -1,0 +1,251 @@
+{
+  "scope": "Physical-register-column projected branch-history state, all 20 branch tags and four lanes; full 128-bit registered decoder lemma. Arbitrary related initial state; the original branch rows are not reset. xcup isolated structural depths, not time, register allocation throughput or FPGA timing.",
+  "physical_base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "original_sources": {
+    "RenameFreeList": "563bb504d96d3ba132443292a8baa1914ef67ece56a610a892f40b2e241320e4",
+    "RenameFreeList_1": "4ae91f77af060430812cbbb4dfa43bd7898488cdec4180a75ac7c282154b7794",
+    "RenameStage": "c7b12c6a22633b8860309dde54f5b0b5efb937228dfdc15471890a667961349a",
+    "RenameStage_1": "18391c71284a93ab30181e335dc32eecbad64ea0525479d0a6a330a9f4f92970",
+    "BoomCore": "815c0140d41682fafa4df0e9cfa6ae7d3138bdb63c6f7d29440b497409218b24"
+  },
+  "production_derived_sha256": {
+    "stock": {
+      "RenameFreeList": "563bb504d96d3ba132443292a8baa1914ef67ece56a610a892f40b2e241320e4",
+      "RenameFreeList_1": "4ae91f77af060430812cbbb4dfa43bd7898488cdec4180a75ac7c282154b7794"
+    },
+    "factored": {
+      "RenameFreeList": "658bcaeafad307206505ce1ed04a8806288beeb9628f20fcd870e030435b0c53",
+      "RenameFreeList_1": "1042e9f2bd0ed217e45c3c5bb703c72ce945ae6d17526be160f309a06ea4ba3f"
+    },
+    "overlay": {
+      "RenameFreeList": "20f1c86d4346263b736f77b77e67097363b32ae5e1ff0bc3befe75003a6db622",
+      "RenameFreeList_1": "e038d3fa53b5400c8be0abe7e430ec8a98f2c688e03e2cd9b82b1fb81d32001b"
+    },
+    "indexed": {
+      "RenameFreeList": "2e50a78096752e7394a0a614aa3f1ed9b737016deacb6abaafba6d4d4def9ac5",
+      "RenameFreeList_1": "b299567ddc67b33b35e6c6480d5d104debeb2be1b015422b10b6e04b205d5904"
+    },
+    "predecoded": {
+      "RenameFreeList": "c90156b9582645b5c561ec0b4ada4b5e58c21b265e3b7e8a53f849bcee0a2494",
+      "RenameFreeList_1": "30b5e7756b028361c06cb5f070466e2acc57ae216a6438efbf779afcaff7b113"
+    }
+  },
+  "one_column_cuts_sha256": {
+    "stock": "5b7f78d2fe7e6a72b4561fa7c32a8b37138cfb371dbe694deeb16fae6fb70b09",
+    "factored": "45468c8c125ffc4f7e927baca005e4e16f897720aae9c1a9f360fa8e5b4ef8d3",
+    "overlay": "1793761378e0599b533825992919e7b22da67be5083973c8ab37b95a5329dc7e",
+    "indexed": "cc69f2ef3a36795cc3dc79f12b2a382b78b709decda798cd17e156639e4f18fc",
+    "predecoded": "963ab8f0ea2378a03a1c625fb3253374c787a4cc9f3e03a337e059e7e696f517"
+  },
+  "proofs": {
+    "decoder_after_edge": "proved",
+    "factored": {
+      "initial": "proved",
+      "read": "proved",
+      "step": "proved",
+      "collision": "reachable"
+    },
+    "overlay": {
+      "initial": "proved",
+      "read": "proved",
+      "step": "proved",
+      "collision": "reachable"
+    },
+    "indexed": {
+      "initial": "proved",
+      "read": "proved",
+      "step": "proved",
+      "collision": "reachable"
+    },
+    "predecoded": {
+      "initial": "proved",
+      "read": "proved",
+      "step": "proved",
+      "collision": "reachable"
+    },
+    "skip_kill": {
+      "step": "counterexample"
+    },
+    "bad_alias": {
+      "read": "counterexample"
+    },
+    "wrong_lane3": {
+      "step": "counterexample"
+    },
+    "include_own_lane": {
+      "step": "counterexample"
+    }
+  },
+  "mapping": {
+    "stock": {
+      "primitive_counts": {
+        "FDRE": 20,
+        "LUT2": 10,
+        "LUT3": 1,
+        "LUT4": 14,
+        "LUT5": 1,
+        "LUT6": 130,
+        "MUXF7": 3
+      },
+      "depth_to_ff_recovery_and_row": {
+        "requests": [
+          4,
+          null,
+          null
+        ],
+        "branch_valids": [
+          4,
+          null,
+          null
+        ],
+        "register_q": [
+          6,
+          5,
+          0
+        ],
+        "recovery_tag": [
+          6,
+          5,
+          null
+        ]
+      }
+    },
+    "factored": {
+      "primitive_counts": {
+        "FDRE": 20,
+        "LUT2": 6,
+        "LUT4": 20,
+        "LUT5": 7,
+        "LUT6": 184,
+        "MUXF7": 45,
+        "MUXF8": 17
+      },
+      "depth_to_ff_recovery_and_row": {
+        "requests": [
+          4,
+          null,
+          null
+        ],
+        "branch_valids": [
+          5,
+          null,
+          null
+        ],
+        "register_q": [
+          7,
+          5,
+          0
+        ],
+        "recovery_tag": [
+          7,
+          5,
+          null
+        ]
+      }
+    },
+    "overlay": {
+      "primitive_counts": {
+        "FDRE": 52,
+        "LUT2": 4,
+        "LUT3": 11,
+        "LUT6": 276,
+        "MUXF7": 98,
+        "MUXF8": 43
+      },
+      "depth_to_ff_recovery_and_row": {
+        "requests": [
+          0,
+          null,
+          null
+        ],
+        "branch_valids": [
+          0,
+          null,
+          null
+        ],
+        "register_q": [
+          11,
+          10,
+          5
+        ],
+        "recovery_tag": [
+          6,
+          5,
+          null
+        ]
+      }
+    },
+    "indexed": {
+      "primitive_counts": {
+        "FDRE": 52,
+        "LUT1": 5,
+        "LUT2": 56,
+        "LUT3": 22,
+        "LUT4": 10,
+        "LUT5": 14,
+        "LUT6": 167,
+        "MUXCY": 5,
+        "MUXF7": 50,
+        "MUXF8": 19
+      },
+      "depth_to_ff_recovery_and_row": {
+        "requests": [
+          0,
+          null,
+          null
+        ],
+        "branch_valids": [
+          0,
+          null,
+          null
+        ],
+        "register_q": [
+          10,
+          9,
+          5
+        ],
+        "recovery_tag": [
+          15,
+          14,
+          null
+        ]
+      }
+    },
+    "predecoded": {
+      "primitive_counts": {
+        "FDRE": 112,
+        "LUT2": 191,
+        "LUT3": 10,
+        "LUT4": 1,
+        "LUT5": 5,
+        "LUT6": 137,
+        "MUXF7": 51,
+        "MUXF8": 17
+      },
+      "depth_to_ff_recovery_and_row": {
+        "requests": [
+          0,
+          null,
+          null
+        ],
+        "branch_valids": [
+          0,
+          null,
+          null
+        ],
+        "register_q": [
+          11,
+          10,
+          4
+        ],
+        "recovery_tag": [
+          8,
+          7,
+          null
+        ]
+      }
+    }
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09"
+}
