@@ -37,3 +37,5 @@ python3 scripts/test-mega-branch-cut.py "$kit" "$private/b1-a" --yosys "$yosys" 
 python3 scripts/test-mega-branch-cut.py "$kit" "$private/b1-b" --yosys "$yosys" --verilator "$verilator_bin"
 cmp "$private/b1-a/summary.json" "$private/b1-b/summary.json"
 ```
+
+后续在四文件物理输入中把四路真实 ALU、B1 的执行反馈与 MSHR/D-cache/LSU 消费端连起来。只看掩码的层数会漏掉沿前的比较和 JALR 加法代价，见[执行到加载回放的同周期分段候选](perf-mega175-b1-alu-to-lsu.md)。

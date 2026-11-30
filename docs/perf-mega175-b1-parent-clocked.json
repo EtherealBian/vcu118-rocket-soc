@@ -1,0 +1,118 @@
+{
+  "scope": "Actual BoomCore parent, child interfaces stubbed, branch-result and ROB flush wires driven. Real capture edges and both public LSU masks plus all 28 regular binary readouts; clocked with SYNTHESIS; actual full-parent lint in synthesis/randomized-init modes, separately checked two-state initialization formulas. Not an executing core, FPGA INIT verification or timing.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "connected_result_sha256": "08ffcd9e6781ef3886babac5aad883e9d89f8a79f0bfdd02836013540904a4b9",
+  "direct_child_types": 19,
+  "direct_child_instances": 23,
+  "fixture_sha256": "a2a8d833092abc1a875d278cd9f330084f52d39fea5dd144c7579bd458955efd",
+  "interfaces_sha256": "2474e63a50ec2ec75441101655bcf55d79b0a748506d1dcc009c6a5249994138",
+  "cases": {
+    "stock": {
+      "synth": {
+        "samples": 3071,
+        "flush_with_miss": 499,
+        "mixed_duplicate_tags": 64,
+        "out_of_range_valid_tags": 519
+      }
+    },
+    "decode": {
+      "synth": {
+        "samples": 3071,
+        "flush_with_miss": 499,
+        "mixed_duplicate_tags": 64,
+        "out_of_range_valid_tags": 519
+      }
+    },
+    "merged_mis": {
+      "synth": {
+        "samples": 3071,
+        "flush_with_miss": 499,
+        "mixed_duplicate_tags": 64,
+        "out_of_range_valid_tags": 519
+      }
+    },
+    "paired_mis": {
+      "synth": {
+        "samples": 3071,
+        "flush_with_miss": 499,
+        "mixed_duplicate_tags": 64,
+        "out_of_range_valid_tags": 519
+      }
+    },
+    "split_jalr": {
+      "synth": {
+        "samples": 3071,
+        "flush_with_miss": 499,
+        "mixed_duplicate_tags": 64,
+        "out_of_range_valid_tags": 519
+      }
+    },
+    "live_flush": {
+      "synth": {
+        "rejected_at_cycle": 129
+      }
+    }
+  },
+  "correlated_init_proofs": {
+    "decode": "e18d2db5abd95da8af5270b4981100b1c13ab19992a8960c395de5349cb1e863",
+    "merged_mis": "6c3b31500c5db1ef63ff7ca6b2b6172043218d86358fb662c1874cc5a0b0c478",
+    "paired_mis": "c9775fd0339ae2479fa23cebb0e42760238c7bcb992e520be361cd55360a74ea",
+    "split_jalr": "d4f89012d856a8554f0b642ca30cd011f6838f8d0c3965b7ade2fbc75eeb5546",
+    "bad_init": "counterexample"
+  },
+  "lint": {
+    "stock": {
+      "SYNTHESIS": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      },
+      "RANDOMIZE_REG_INIT": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      }
+    },
+    "decode": {
+      "SYNTHESIS": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      },
+      "RANDOMIZE_REG_INIT": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      }
+    },
+    "merged_mis": {
+      "SYNTHESIS": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      },
+      "RANDOMIZE_REG_INIT": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      }
+    },
+    "paired_mis": {
+      "SYNTHESIS": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      },
+      "RANDOMIZE_REG_INIT": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      }
+    },
+    "split_jalr": {
+      "SYNTHESIS": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      },
+      "RANDOMIZE_REG_INIT": {
+        "count": 9,
+        "messages_sha256": "1a709614bdeace5ddf1a632b5a2c2ee083c976d0417b4cdaf139b01f8cbf455b"
+      }
+    }
+  },
+  "verilator_sha256": "7276ac7090bc151d8366e120f108dc1b8ef4bc76bb66af051206a90fe165a462",
+  "iverilog_sha256": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+  "vvp_sha256": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d"
+}

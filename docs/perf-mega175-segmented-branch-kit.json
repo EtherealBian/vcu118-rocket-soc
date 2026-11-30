@@ -1,0 +1,15 @@
+{
+  "scope": "Separate same-cycle follow-on physical input only, from the four-file candidate. No full-device synthesis, routed timing, Linux boot or board validation for this variant.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "candidate_sha256": "77cd6109cbd74c369ee10ff77ee7040b29d679327f9657a36fa2b0f7fe5995c0",
+  "sealed_members": 589,
+  "ordered_hdl": 549,
+  "sources_f_sha256": "6aa36414a276880c092dd8a9eb63aed3a5c98433318bb0c44e3e41a32281b0a7",
+  "changed": {
+    "rtl/ALUUnit.sv": "f1fb210cad94296fea979b1863af1bc33e4f2470361f796e0a73bec602a82951",
+    "rtl/ALUUnit_1.sv": "3209ac09be1e8c5ac599a863259a731ecb173acdce562d1ff6e677fafa72efb3",
+    "rtl/ALUUnit_2.sv": "125506cc6a54588b2557cf578c13b3b71f1c4fd56bed44549ccf4607f4775134",
+    "rtl/BoomCore.sv": "4ee255600d287b3b8da6cf4b9be00eb1f245fc05801b855efd3d180d2d0c4f2c"
+  },
+  "connected_alu_to_lsu_sha256": "d21c9b1a042de0186c61de0481c1fab5c8d5c8a3cb1d4dde6f72133b248efc21"
+}

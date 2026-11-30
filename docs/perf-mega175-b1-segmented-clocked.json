@@ -1,0 +1,42 @@
+{
+  "scope": "Complete actual ALUUnit types, real ALU child, full public outputs compared under common explicit stimulus before/after clocks. Synthetic inputs and digital simulation; not a CPU execution or physical timing.",
+  "physical_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "proof_sha256": "1a3512c08aaf74cccc74c527854fabf855715549221c9048bcc0ff069450f06e",
+  "cases": {
+    "ALUUnit": {
+      "comparisons": 4096,
+      "branch_encodings": 16,
+      "isolated_difference_bits": 64,
+      "directed_jalr_hits": 512,
+      "directed_jalr_misses": 512,
+      "carry_boundary_mask": 127,
+      "no_carry_boundary_mask": 127,
+      "wrong_carry_decision_differences": 320,
+      "fixture_sha256": "95a61e1422ee84529b146010bdf5425db215295556f815b9ae1fdcf52e6e1574"
+    },
+    "ALUUnit_1": {
+      "comparisons": 4096,
+      "branch_encodings": 16,
+      "isolated_difference_bits": 64,
+      "directed_jalr_hits": 0,
+      "directed_jalr_misses": 0,
+      "carry_boundary_mask": 0,
+      "no_carry_boundary_mask": 0,
+      "wrong_carry_decision_differences": 0,
+      "fixture_sha256": "fa536098bd51ac2342b420fc84ab853440347ac1e1f6bafa79478235f68be9d7"
+    },
+    "ALUUnit_2": {
+      "comparisons": 4096,
+      "branch_encodings": 16,
+      "isolated_difference_bits": 64,
+      "directed_jalr_hits": 0,
+      "directed_jalr_misses": 0,
+      "carry_boundary_mask": 0,
+      "no_carry_boundary_mask": 0,
+      "wrong_carry_decision_differences": 0,
+      "fixture_sha256": "f627846eba90e5355627f909d84aadf24d4fb9f8f8c9e4e3bda7b499bdb449d4"
+    }
+  },
+  "iverilog_sha256": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+  "vvp_sha256": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d"
+}

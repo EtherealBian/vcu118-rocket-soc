@@ -1,0 +1,716 @@
+{
+  "scope": "Same-cycle 8-bit-segment branch comparator and optional lane-0 JALR adder; true execution, B1 feedback and MSHR/LSU cut. Two-state ALU proof includes comparison, PC selection and full lane-0 address sum/target. Generic structural depths, not nanoseconds or whole-board timing.",
+  "physical_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "closed_baseline_sha256": "96c278165ee232b6d0c3f539180e32ef6fb9d67239cec558a646d3e44f7ff50d",
+  "derived_alu_sha256": {
+    "ALUUnit": {
+      "cmp8": "3d6632ae872c8c09b8a997f877ea8a4c13fb50b5776f7db0c1310c9030f7305e",
+      "arith8": "f1fb210cad94296fea979b1863af1bc33e4f2470361f796e0a73bec602a82951"
+    },
+    "ALUUnit_1": {
+      "cmp8": "3209ac09be1e8c5ac599a863259a731ecb173acdce562d1ff6e677fafa72efb3"
+    },
+    "ALUUnit_2": {
+      "cmp8": "125506cc6a54588b2557cf578c13b3b71f1c4fd56bed44549ccf4607f4775134"
+    }
+  },
+  "proofs": {
+    "cmp8-ALUUnit": "equivalent",
+    "arith8-ALUUnit": "equivalent",
+    "drop_high_compare": "branch_mispredict_counterexample",
+    "drop_midcarry": "branch_mispredict_counterexample",
+    "cmp8-ALUUnit_1": "equivalent",
+    "cmp8-ALUUnit_2": "equivalent"
+  },
+  "connected_cut_sha256": {
+    "cmp8": "b15d802924b5b95c1b419501829a675e4769e7721289380f81a49dafaf29eabb",
+    "arith8": "4870fb2d13f7c31c1276f4f8c482d56d5187583df05be582aa38819362b37a9d",
+    "arith8_merged": "d21c9b1a042de0186c61de0481c1fab5c8d5c8a3cb1d4dde6f72133b248efc21",
+    "arith8_paired": "46c57c124c758bca2c466473414a84c8c22412d5e462a5e22be1439c7dad2a38",
+    "arith8_split": "bfe1c775a21fccaa78e0cfe07a3f35761234ea1ff7de2ca5d36fcb505528d0ea"
+  },
+  "mapping": {
+    "cmp8": {
+      "cells": {
+        "FDRE": 28,
+        "LUT2": 966,
+        "LUT3": 172,
+        "LUT4": 147,
+        "LUT5": 193,
+        "LUT6": 1759,
+        "MUXCY": 319,
+        "MUXF7": 411,
+        "MUXF8": 66,
+        "XORCY": 63
+      },
+      "structural_primitive_depth": {
+        "all_sampled_q": {
+          "any_flop_input": 8,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 12,
+          "cache_response_1": 13,
+          "lsu_miss": 24
+        },
+        "new_q": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_binary_q": {
+          "any_flop_input": 8,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 12,
+          "cache_response_1": 13,
+          "lsu_miss": 24
+        },
+        "raw_valid_q": {
+          "any_flop_input": 8,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 12,
+          "cache_response_1": 13,
+          "lsu_miss": 24
+        },
+        "raw_miss_q": {
+          "any_flop_input": 8,
+          "resolve_mask": null,
+          "miss_mask": 3,
+          "cache_response_0": 12,
+          "cache_response_1": 13,
+          "lsu_miss": 24
+        },
+        "raw_tag_q": {
+          "any_flop_input": 8,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 12,
+          "cache_response_1": 13,
+          "lsu_miss": 24
+        },
+        "flush_d": {
+          "any_flop_input": 1,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs1": {
+          "any_flop_input": 71,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs2": {
+          "any_flop_input": 16,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "remaining_alu_operands": {
+          "any_flop_input": 16,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "ftq": {
+          "any_flop_input": 5,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_immediate": {
+          "any_flop_input": 72,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "branch_tags": {
+          "any_flop_input": 0,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "execution_request_valid": {
+          "any_flop_input": 7,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "cache_other_inputs": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": 14,
+          "cache_response_1": 15,
+          "lsu_miss": 26
+        }
+      }
+    },
+    "arith8": {
+      "cells": {
+        "FDRE": 28,
+        "LUT2": 1110,
+        "LUT3": 156,
+        "LUT4": 189,
+        "LUT5": 204,
+        "LUT6": 2658,
+        "MUXCY": 361,
+        "MUXF7": 843,
+        "MUXF8": 289,
+        "XORCY": 118
+      },
+      "structural_primitive_depth": {
+        "all_sampled_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 11,
+          "cache_response_1": 13,
+          "lsu_miss": 23
+        },
+        "new_q": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_binary_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 11,
+          "cache_response_1": 13,
+          "lsu_miss": 23
+        },
+        "raw_valid_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 11,
+          "cache_response_1": 13,
+          "lsu_miss": 23
+        },
+        "raw_miss_q": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": 3,
+          "cache_response_0": 11,
+          "cache_response_1": 13,
+          "lsu_miss": 23
+        },
+        "raw_tag_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 3,
+          "cache_response_0": 11,
+          "cache_response_1": 13,
+          "lsu_miss": 23
+        },
+        "flush_d": {
+          "any_flop_input": 1,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs1": {
+          "any_flop_input": 31,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs2": {
+          "any_flop_input": 16,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "remaining_alu_operands": {
+          "any_flop_input": 17,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "ftq": {
+          "any_flop_input": 6,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_immediate": {
+          "any_flop_input": 32,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "branch_tags": {
+          "any_flop_input": 0,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "execution_request_valid": {
+          "any_flop_input": 7,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "cache_other_inputs": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": 14,
+          "cache_response_1": 16,
+          "lsu_miss": 28
+        }
+      }
+    },
+    "arith8_merged": {
+      "cells": {
+        "FDRE": 48,
+        "LUT2": 1198,
+        "LUT3": 164,
+        "LUT4": 191,
+        "LUT5": 154,
+        "LUT6": 1708,
+        "MUXCY": 361,
+        "MUXF7": 375,
+        "MUXF8": 76,
+        "XORCY": 118
+      },
+      "structural_primitive_depth": {
+        "all_sampled_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 0,
+          "cache_response_0": 9,
+          "cache_response_1": 9,
+          "lsu_miss": 18
+        },
+        "new_q": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": 0,
+          "cache_response_0": 9,
+          "cache_response_1": 9,
+          "lsu_miss": 18
+        },
+        "raw_binary_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_valid_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_miss_q": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_tag_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "flush_d": {
+          "any_flop_input": 1,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs1": {
+          "any_flop_input": 35,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs2": {
+          "any_flop_input": 19,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "remaining_alu_operands": {
+          "any_flop_input": 18,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "ftq": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_immediate": {
+          "any_flop_input": 36,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "branch_tags": {
+          "any_flop_input": 5,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "execution_request_valid": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "cache_other_inputs": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": 15,
+          "cache_response_1": 15,
+          "lsu_miss": 24
+        }
+      }
+    },
+    "arith8_paired": {
+      "cells": {
+        "FDRE": 69,
+        "LUT2": 1179,
+        "LUT3": 203,
+        "LUT4": 185,
+        "LUT5": 172,
+        "LUT6": 2239,
+        "MUXCY": 361,
+        "MUXF7": 604,
+        "MUXF8": 241,
+        "XORCY": 118
+      },
+      "structural_primitive_depth": {
+        "all_sampled_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 1,
+          "cache_response_0": 9,
+          "cache_response_1": 10,
+          "lsu_miss": 22
+        },
+        "new_q": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": 1,
+          "cache_response_0": 9,
+          "cache_response_1": 10,
+          "lsu_miss": 22
+        },
+        "raw_binary_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_valid_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_miss_q": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_tag_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "flush_d": {
+          "any_flop_input": 1,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs1": {
+          "any_flop_input": 33,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs2": {
+          "any_flop_input": 17,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "remaining_alu_operands": {
+          "any_flop_input": 19,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "ftq": {
+          "any_flop_input": 8,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_immediate": {
+          "any_flop_input": 34,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "branch_tags": {
+          "any_flop_input": 5,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "execution_request_valid": {
+          "any_flop_input": 8,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "cache_other_inputs": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": 14,
+          "cache_response_1": 16,
+          "lsu_miss": 29
+        }
+      }
+    },
+    "arith8_split": {
+      "cells": {
+        "FDRE": 68,
+        "LUT2": 1137,
+        "LUT3": 249,
+        "LUT4": 202,
+        "LUT5": 211,
+        "LUT6": 1713,
+        "MUXCY": 361,
+        "MUXF7": 379,
+        "MUXF8": 99,
+        "XORCY": 118
+      },
+      "structural_primitive_depth": {
+        "all_sampled_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 1,
+          "cache_response_0": 8,
+          "cache_response_1": 8,
+          "lsu_miss": 19
+        },
+        "new_q": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": 1,
+          "cache_response_0": 8,
+          "cache_response_1": 8,
+          "lsu_miss": 19
+        },
+        "raw_binary_q": {
+          "any_flop_input": 9,
+          "resolve_mask": 5,
+          "miss_mask": 1,
+          "cache_response_0": 8,
+          "cache_response_1": 8,
+          "lsu_miss": 19
+        },
+        "raw_valid_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "raw_miss_q": {
+          "any_flop_input": 9,
+          "resolve_mask": null,
+          "miss_mask": 1,
+          "cache_response_0": 8,
+          "cache_response_1": 8,
+          "lsu_miss": 19
+        },
+        "raw_tag_q": {
+          "any_flop_input": null,
+          "resolve_mask": 5,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "flush_d": {
+          "any_flop_input": 4,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs1": {
+          "any_flop_input": 32,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_rs2": {
+          "any_flop_input": 16,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "remaining_alu_operands": {
+          "any_flop_input": 18,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "ftq": {
+          "any_flop_input": 8,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "lane0_immediate": {
+          "any_flop_input": 33,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "branch_tags": {
+          "any_flop_input": 4,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "execution_request_valid": {
+          "any_flop_input": 8,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": null,
+          "cache_response_1": null,
+          "lsu_miss": null
+        },
+        "cache_other_inputs": {
+          "any_flop_input": null,
+          "resolve_mask": null,
+          "miss_mask": null,
+          "cache_response_0": 14,
+          "cache_response_1": 14,
+          "lsu_miss": 25
+        }
+      }
+    }
+  },
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09"
+}
