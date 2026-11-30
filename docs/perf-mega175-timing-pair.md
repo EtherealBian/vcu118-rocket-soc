@@ -70,3 +70,5 @@ python -B scripts/review-mega-pair-synthesis.py BASE_KIT BASE_RUN BASE_LOG TIMIN
 python -B scripts/review-mega-pair-placement.py REF_PLACED_DCP REF_LOG FOUR_FILE_PLACED_DCP FOUR_FILE_LOG FOUR_FILE_KIT
 python -B scripts/test-mega-pair-placement-review.py REF_PLACED_DCP REF_LOG FOUR_FILE_PLACED_DCP FOUR_FILE_LOG FOUR_FILE_KIT
 ```
+
+布局后第一次显式物理优化的前七个阶段及其 WNS/TNS 取舍、资源故障时的只读检查与限时恢复条件，见[阶段边界与诊断恢复](perf-mega175-route-contingency.md)。

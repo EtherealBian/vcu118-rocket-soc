@@ -1,0 +1,103 @@
+{
+  "scope": "Native pre-route estimates inside the first explicit Explore physopt; stable log prefix only, not a saved post-physopt design, routed slack or a board score.",
+  "candidate_kit_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "starting_placement_sha256": "1b14768b5c293550bb80a18e9bf74f78bb1cffe6d15228edb6d40ec9dde69031",
+  "log_prefix_bytes": 4405927,
+  "log_prefix_sha256": "2cef4ccf45a262fc38ada936fc0bc2171478b6b6d8e1d7f3920e640d8c7cab5f",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Physical Synthesis Initialization",
+      "checksum": "199b85f01",
+      "elapsed_s": 71,
+      "approx_wns_ns": "-6.827",
+      "approx_tns_ns": "-503212.970"
+    },
+    {
+      "phase": 2,
+      "name": "SLR Crossing Optimization",
+      "checksum": "21d28d3d0",
+      "elapsed_s": 1975,
+      "approx_wns_ns": "-6.827",
+      "approx_tns_ns": "-501452.363",
+      "delta_wns_ns": "0.000",
+      "delta_tns_ns": "1760.607"
+    },
+    {
+      "phase": 3,
+      "name": "Fanout Optimization",
+      "checksum": "1e2d199ee",
+      "elapsed_s": 2375,
+      "approx_wns_ns": "-6.818",
+      "approx_tns_ns": "-498919.748",
+      "delta_wns_ns": "0.009",
+      "delta_tns_ns": "2532.615"
+    },
+    {
+      "phase": 4,
+      "name": "Single Cell Placement Optimization",
+      "checksum": "142299e9a",
+      "elapsed_s": 2994,
+      "approx_wns_ns": "-6.766",
+      "approx_tns_ns": "-497121.131",
+      "delta_wns_ns": "0.052",
+      "delta_tns_ns": "1798.617"
+    },
+    {
+      "phase": 5,
+      "name": "Multi Cell Placement Optimization",
+      "checksum": "1459074d9",
+      "elapsed_s": 3542,
+      "approx_wns_ns": "-6.761",
+      "approx_tns_ns": "-475182.169",
+      "delta_wns_ns": "0.005",
+      "delta_tns_ns": "21938.962"
+    },
+    {
+      "phase": 6,
+      "name": "Rewire",
+      "checksum": "25324eaf5",
+      "elapsed_s": 3971,
+      "approx_wns_ns": "-6.761",
+      "approx_tns_ns": "-470342.115",
+      "delta_wns_ns": "0.000",
+      "delta_tns_ns": "4840.054"
+    },
+    {
+      "phase": 7,
+      "name": "Critical Cell Optimization",
+      "checksum": "1d4be3d25",
+      "elapsed_s": 6803,
+      "approx_wns_ns": "-6.706",
+      "approx_tns_ns": "-468914.019",
+      "delta_wns_ns": "0.055",
+      "delta_tns_ns": "1428.096"
+    }
+  ],
+  "first_through_seventh_delta_ns": {
+    "wns": "0.121",
+    "tns": "34298.951"
+  },
+  "phase7": {
+    "candidates": 30,
+    "optimized": 16,
+    "replicated_nets": 11,
+    "driver_replacements": 5,
+    "explicitly_not_replicated": 9,
+    "candidates_without_individual_outcome": 5,
+    "created_instances": 27,
+    "replicas_by_native_net": {
+      "core/rob/p_0_in46_out": 3,
+      "core/int_issue_unit/slots_0/brinfos_2_uop_br_tag_reg[3]": 1,
+      "core/alu_exe_unit_1/ALUUnit/r_uops_0_pdst_reg[2]_2456": 1,
+      "core/brinfos_3_mispredict_reg_52": 1,
+      "core/mem_stq_incoming_e_1_valid_i_13_n_0": 1,
+      "core/rob/brinfos_3_uop_br_tag_reg[3]_9": 2,
+      "core/brinfos_2_valid": 4,
+      "core/alu_exe_unit_1/ALUUnit/r_uops_0_pdst_reg[0]_1267": 1,
+      "core/brinfos_3_valid": 5,
+      "dcache/p_0_in0_in[9]": 7,
+      "dcache/mshrs/mshrs_6/rpq/ram_ext/s2_lr_REG_reg": 1
+    }
+  }
+}
