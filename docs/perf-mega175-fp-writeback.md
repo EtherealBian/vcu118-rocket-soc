@@ -28,7 +28,7 @@
 
 在单个数据列、全部 128 个地址及六读四写端口的同约束技术映射中，W0 有效位可达的寄存器捕获数从 **128 → 1**，到捕获端的最长组合原语链从 **3 → 0**。这不是物理扇出，也不是 65 位寄存器堆的绝对面积。W0 地址到寄存器的最长路径则从 3 层增到 4 层，待写状态也引入新的 4 层寄存器反馈。[单列结构与代价](perf-mega175-fp-writeback-column.json)。
 
-新候选是[单独封存的 589 成员设计](perf-mega175-fp-writeback-kit.json)，只替换 `regfile_128x65.sv`，549 个 HDL 文件顺序不变。到本记录写入时，严格 CoreMark 用户态快照的整核模型正在单线程编译；这不是回归通过或上板成绩。下一次比较应以新旧两份的完整实现和受影响读路径为准。
+新候选是[单独封存的 589 成员设计](perf-mega175-fp-writeback-kit.json)，只替换 `regfile_128x65.sv`，549 个 HDL 文件顺序不变。已重新编译该候选的完整 ChipTop 并独立复核[严格 CoreMark 的两个四轮用户态快照](perf-mega175-fp-writeback-replay.json)。性能种子为 653,447 个模型周期、1,347,261 条退休指令；验证种子为 657,536 个模型周期、1,348,735 条退休指令。每一轮的周期、全部退休 PC 的顺序、模型事件与仿真 UART 都与四文件对照一致。这不是 24,000 轮板测，也不能证明经常使用了这个浮点写口。为专门覆盖浮点使用场景，已另开 CPU 模型测试：从复位经仿真 UART 装入既有的整数/浮点运算载荷，检查正常回执以及只改一条期望值指令的负控。启动此项不记为通过。下一次比较应以新旧两份的完整实现和受影响读路径为准。
 
 ### 复核与运行
 
@@ -37,8 +37,10 @@
 ~~~text
 python -B scripts/run-mega-placed-route.py PLACED_DCP FRESH_RUN VIVADO_BAT ISO_TIME_BUDGET_WITH_OFFSET
 python -B scripts/review-mega-placed-hotspots.py PLACED_DCP FRESH_RUN REFERENCE_PLACEMENT_CAPTURE
+# 仅在新的路由完整结束后，用相同参数加 --routed，审查路由报告；它不提供写板许可。
 python3 -B scripts/test-mega-fp-writeback-retime.py FOUR_FILE_KIT FRESH_PROOF YOSYS IVL_ROOT
 python3 -B scripts/map-mega-fp-writeback-retime.py FOUR_FILE_KIT FRESH_PROOF FRESH_MAP YOSYS
 python -B scripts/prepare-mega-fp-writeback.py FOUR_FILE_KIT FRESH_FP_KIT
 python3 -B scripts/test-mega-timing-pair-replay.py run PRIVATE_FP_KIT VERIFIED_FOUR_FILE_REPLAY GUEST ELF VERILATOR FRESH_SIBLING --fp-writeback
+python3 -B scripts/test-mega-fp-writeback-pins.py run PRIVATE_BASE BASE_SHORT PRIVATE_FP_KIT FP_SHORT VERILATOR ARCHIVED_FP_FIXTURES FRESH_SIBLING
 ~~~
