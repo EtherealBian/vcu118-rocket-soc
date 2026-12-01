@@ -27,7 +27,10 @@ LAUNCH = re.compile(rf'({SITE})\s+\w+\s+(?:{NUMBER}\s+{NUMBER}\s+)?[rf]\s+(\S+)'
 CROSS = re.compile(r'SLR Crossing\[([012])->([012])\]')
 
 
-def decompose(section, detail):
+PLACED_NET = re.compile(rf'net \(fo=(?P<fanout>\d+), (?P<status>estimated|routed)\)\s+{TIMES}\s+(?P<net>\S+)')
+
+
+def decompose(section, detail, *, placed=False):
     # Only the data table is between the launch-pin and capture-pin separators.
     # Identical-looking clock columns precede and follow it, often crossing SLRs.
     tables = SEP.split(section)
@@ -65,7 +68,7 @@ def decompose(section, detail):
         if not arc or arc['site'] != site or arc['pin'].rsplit('/', 1)[0] != previous.rsplit('/', 1)[0]:
             raise ValueError('wrong primitive, site or cell at data arc')
         driver = arc['pin']; logic += times(arc)
-        net = NET.fullmatch(next_line())
+        net = (PLACED_NET if placed else NET).fullmatch(next_line())
         if not net:
             raise ValueError('missing actual routed data net')
         delta = times(net); routing += delta
@@ -82,6 +85,8 @@ def decompose(section, detail):
             raise ValueError('missing sink after routed data hop')
         hops.append(dict(driver=driver,sink=sink[3],driver_site=site,sink_site=sink[1],net=net['net'],
                          fanout=int(net['fanout']),increment_ns=str(delta),slr_crossings=crossings))
+        if placed:
+            hops[-1]['net_status'] = net['status']
         site,previous = sink[1],sink[3]
     if not hops or previous != detail['capture'] or len(hops) != detail['logic_levels']+1:
         raise ValueError('capture pin or combinational arc count does not reconcile')

@@ -1,0 +1,11 @@
+{
+  "scope": "Isolated single-leaf follow-on, not the running four-file route. No new whole-chip STA or board result.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "candidate_sha256": "a3c026cdd1ac15d0699f6ce3d524f16ebc17d2a70a2040829d29f8808fa7230f",
+  "changed": {
+    "rtl/regfile_128x65.sv": "ae9d2e1c42183aa8bd72474d9a5094d3a66fa8d5e24527708d106bf03416572e"
+  },
+  "ordered_hdl": 549,
+  "sealed_members": 589,
+  "sources_f_sha256": "6aa36414a276880c092dd8a9eb63aed3a5c98433318bb0c44e3e41a32281b0a7"
+}

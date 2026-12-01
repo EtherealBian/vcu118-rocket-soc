@@ -1,0 +1,720 @@
+{
+  "scope": "Full-device four-file placed checkpoint, read-only before explicit physopt; estimates only. Equal sample size/clock as reference; names are mapped netlist identities, not guaranteed RTL equivalence.",
+  "candidate_checkpoint_sha256": "1b14768b5c293550bb80a18e9bf74f78bb1cffe6d15228edb6d40ec9dde69031",
+  "reference_checkpoint_sha256": "3ab4ed3d31716a57b6a2356b2996b745378b81641d989df8145b6d618c62dd49",
+  "reports_sha256": {
+    "cpu-setup.tsv": "5a39394405b34f187cb9729319b317de5ad93f82b9fbc06687cc8ef3fe9ef7cf",
+    "cpu-detail.rpt": "203a5beee0291d561ee439dcdcc2e25c4c33335c013f6124caa8999dd05fbdf5",
+    "timing.rpt": "a64eade467dfbb066ec54493798c3c412a127c179477dd50f7cd23716e5aeb0e",
+    "route.rpt": "4174e39255062d6de7a1e8e4a868117942306a953d103255f0fd68553ec58dd3"
+  },
+  "whole_device": {
+    "setup": {
+      "worst_ns": "-6.827",
+      "total_negative_ns": "-503217.281",
+      "failing": 140882,
+      "endpoints": 370782
+    },
+    "hold": {
+      "worst_ns": "-0.371",
+      "total_negative_ns": "-51.336",
+      "failing": 1402,
+      "endpoints": 370080
+    },
+    "pulse_width": {
+      "worst_ns": "0.143",
+      "total_negative_ns": "0.000",
+      "failing": 0,
+      "endpoints": 166065
+    }
+  },
+  "cpu": {
+    "setup": {
+      "worst_ns": "-6.827",
+      "total_negative_ns": "-503217.281",
+      "failing": 140882,
+      "endpoints": 316848
+    },
+    "hold": {
+      "worst_ns": "-0.231",
+      "total_negative_ns": "-43.241",
+      "failing": 1052,
+      "endpoints": 316848
+    },
+    "pulse_width": {
+      "worst_ns": "1.419",
+      "total_negative_ns": "0.000",
+      "failing": 0,
+      "endpoints": 142114
+    }
+  },
+  "route_state": {
+    "routable": 494314,
+    "fully_routed": 0,
+    "reported_errors": 0,
+    "gaps": {
+      "nets with explicit gaps": 7,
+      "unrouted nets": 494307
+    },
+    "all_routable_done": false
+  },
+  "reference_worst": {
+    "rank": 1,
+    "launch": "core/brinfos_0_valid_reg/C",
+    "capture": "core/iregfile/regfile_ext/Memory_reg[51][7]/D",
+    "slack_ns": "-8.387",
+    "data_ns": "13.995",
+    "logic_ns": "1.404",
+    "interconnect_ns": "12.591",
+    "logic_levels": 20,
+    "interconnect_percent": "90.0",
+    "crossings": 0,
+    "hop_status": {
+      "estimated": 18,
+      "routed": 3
+    },
+    "largest_data_hops": [
+      {
+        "driver": "core/alu_exe_unit_3/ALUUnit/Memory[126][63]_i_222/O",
+        "sink": "core/iregfile/regfile_ext/Memory_reg[126][7]_i_20/S",
+        "net": "core/iregfile/regfile_ext/_alu_exe_unit_3_io_iresp_bits_uop_pdst[0]",
+        "fanout": 1800,
+        "delay_ns": "2.222",
+        "crossing": [],
+        "status": "estimated"
+      },
+      {
+        "driver": "core/alu_exe_unit_2/ALUUnit/Memory[0][7]_i_3__0/O",
+        "sink": "core/alu_exe_unit_1/ALUUnit/Memory[51][7]_i_6__0/I2",
+        "net": "core/alu_exe_unit_1/ALUUnit/Memory[53][7]_i_5__0",
+        "fanout": 129,
+        "delay_ns": "1.750",
+        "crossing": [],
+        "status": "estimated"
+      },
+      {
+        "driver": "core/iregfile/regfile_ext/Memory_reg[126][7]_i_8/O",
+        "sink": "core/alu_exe_unit_3/DivUnit/div/Memory[15][7]_i_11/I2",
+        "net": "core/alu_exe_unit_3/DivUnit/div/Memory[57][7]_i_8",
+        "fanout": 38,
+        "delay_ns": "1.330",
+        "crossing": [],
+        "status": "estimated"
+      }
+    ]
+  },
+  "candidate_details": [
+    {
+      "rank": 1,
+      "launch": "core/brinfos_2_valid_reg/C",
+      "capture": "core/FpPipeline/fregfile/regfile_ext/Memory_reg[21][51]/D",
+      "slack_ns": "-6.827",
+      "data_ns": "11.896",
+      "logic_ns": "0.910",
+      "interconnect_ns": "10.986",
+      "logic_levels": 13,
+      "interconnect_percent": "92.4",
+      "crossings": 1,
+      "hop_status": {
+        "estimated": 13,
+        "routed": 1
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/rob_fflags_0_31[2]_i_2/O",
+          "sink": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/Memory[56][51]_i_9__0/I1",
+          "net": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/_FPUUnit_io_resp_valid",
+          "fanout": 155,
+          "delay_ns": "4.264",
+          "crossing": [
+            [
+              1,
+              0
+            ]
+          ],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/rob/rob_val_2_i_10/O",
+          "sink": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/rob_fflags_0_31[2]_i_16/I1",
+          "net": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/brinfos_3_mispredict_reg_17_alias",
+          "fanout": 72,
+          "delay_ns": "1.813",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/Memory[56][51]_i_9__0/O",
+          "sink": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/fpu/dfma/Memory[56][51]_i_6/I1",
+          "net": "core/FpPipeline/fpu_exe_unit_1/FPUUnit/fpu/dfma/Memory[11][41]_i_3",
+          "fanout": 138,
+          "delay_ns": "1.534",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "launch": "dcache/mshrs/mshrs_3/req_addr_reg[28]/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[33][35]/D",
+      "slack_ns": "-6.824",
+      "data_ns": "11.798",
+      "logic_ns": "1.994",
+      "interconnect_ns": "9.804",
+      "logic_levels": 30,
+      "interconnect_percent": "83.1",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 25,
+        "routed": 6
+      },
+      "largest_data_hops": [
+        {
+          "driver": "lsu/Memory[127][62]_i_194/O",
+          "sink": "core/iregfile/regfile_ext/Memory[0][35]_i_96/I4",
+          "net": "core/iregfile/regfile_ext/Memory_reg[127][62]_i_56_1",
+          "fanout": 939,
+          "delay_ns": "1.713",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/Memory[127][35]_i_4__0/O",
+          "sink": "lsu/Memory[33][35]_i_3__0/I3",
+          "net": "lsu/Memory[127][35]_i_4__0_n_0",
+          "fanout": 98,
+          "delay_ns": "1.001",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "dcache/mshrs/respq/p1_i_87__1/O",
+          "sink": "lsu/Memory[127][63]_i_160/I2",
+          "net": "lsu/Memory_reg[127][63]_i_87_0",
+          "fanout": 72,
+          "delay_ns": "0.936",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "launch": "core/brinfos_0_mispredict_reg/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[51][39]/D",
+      "slack_ns": "-6.820",
+      "data_ns": "11.900",
+      "logic_ns": "1.390",
+      "interconnect_ns": "10.510",
+      "logic_levels": 20,
+      "interconnect_percent": "88.3",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 17,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/alu_exe_unit_1/ALUUnit/Memory[127][39]_i_11/O",
+          "sink": "core/alu_exe_unit_1/ALUUnit/Memory[51][39]_i_6__0/I2",
+          "net": "core/alu_exe_unit_1/ALUUnit/r_data_0_reg[39]_1",
+          "fanout": 129,
+          "delay_ns": "1.607",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_21__57/O",
+          "sink": "core/iregfile/regfile_ext/Memory[127][39]_i_191/I2",
+          "net": "core/iregfile/regfile_ext/Memory_reg[127][36]_i_85_0",
+          "fanout": 1085,
+          "delay_ns": "1.490",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_62/O",
+          "sink": "core/alu_exe_unit_3/ALUUnit/p1_i_21__57/I1",
+          "net": "core/alu_exe_unit_3/ALUUnit/_ALUUnit_io_resp_valid",
+          "fanout": 177,
+          "delay_ns": "1.440",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "launch": "core/brinfos_2_valid_reg/C",
+      "capture": "dcache/data/array_5_0/array_0_0_ext/mem_0_1/ram_reg/ADDRARDADDR[7]",
+      "slack_ns": "-6.818",
+      "data_ns": "11.621",
+      "logic_ns": "1.972",
+      "interconnect_ns": "9.649",
+      "logic_levels": 26,
+      "interconnect_percent": "83.0",
+      "crossings": 1,
+      "hop_status": {
+        "estimated": 27
+      },
+      "largest_data_hops": [
+        {
+          "driver": "dcache/mshrs/mshrs_2/rpq/ram_ext/ram_reg_i_8__21/O",
+          "sink": "dcache/data/array_5_0/array_0_0_ext/mem_0_1/ram_reg/ADDRARDADDR[7]",
+          "net": "dcache/data/array_5_0/array_0_0_ext/mem_0_1/ram_reg_3[1]",
+          "fanout": 2,
+          "delay_ns": "2.418",
+          "crossing": [
+            [
+              1,
+              2
+            ]
+          ],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/r_valids_2_i_12/O",
+          "sink": "core/iregister_read/mem_paddr_0[39]_i_19/I1",
+          "net": "core/iregister_read/_core_io_lsu_brupdate_b1_mispredict_mask[10]_alias",
+          "fanout": 77,
+          "delay_ns": "0.703",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/dtlb/ram_reg_i_86__2/O",
+          "sink": "dcache/mshrs/mshrs_2/rpq/ram_ext/ram_reg_i_8__21/I2",
+          "net": "dcache/mshrs/mshrs_2/rpq/ram_ext/io_read_0_valid0",
+          "fanout": 72,
+          "delay_ns": "0.652",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "launch": "core/brinfos_0_mispredict_reg/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[63][35]/D",
+      "slack_ns": "-6.814",
+      "data_ns": "11.889",
+      "logic_ns": "1.583",
+      "interconnect_ns": "10.306",
+      "logic_levels": 21,
+      "interconnect_percent": "86.7",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 18,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/alu_exe_unit_1/ALUUnit/Memory[127][35]_i_7/O",
+          "sink": "core/alu_exe_unit_1/ALUUnit/Memory[63][35]_i_6/I2",
+          "net": "core/alu_exe_unit_1/ALUUnit/r_uops_2_dst_rtype_reg[0]_9",
+          "fanout": 129,
+          "delay_ns": "1.858",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_62/O",
+          "sink": "core/alu_exe_unit_3/ALUUnit/Memory[127][36]_i_192/I1",
+          "net": "core/alu_exe_unit_3/ALUUnit/_ALUUnit_io_resp_valid",
+          "fanout": 177,
+          "delay_ns": "1.550",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit/ALUUnit/Memory[63][35]_i_4__0/O",
+          "sink": "lsu/Memory[63][35]_i_3__0/I5",
+          "net": "lsu/Memory_reg[63][35]",
+          "fanout": 1,
+          "delay_ns": "1.346",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "launch": "core/alu_exe_unit/queue/deq_ptr_value_reg[1]/C",
+      "capture": "core/rename_stage/busytable/busy_table_reg[43]/D",
+      "slack_ns": "-6.810",
+      "data_ns": "12.274",
+      "logic_ns": "2.093",
+      "interconnect_ns": "10.181",
+      "logic_levels": 23,
+      "interconnect_percent": "82.9",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 23,
+        "routed": 1
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/alu_exe_unit/queue/fregfile_io_write_ports_0_REG_bits_data[51]_i_2/O",
+          "sink": "core/int_issue_unit/slots_1/jmp_pc_req_valid_REG_i_11/I1",
+          "net": "core/int_issue_unit/slots_1/_alu_exe_unit_io_fu_types[0]",
+          "fanout": 193,
+          "delay_ns": "1.578",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/int_issue_unit/slots_2/REG_6[4]_i_2/O",
+          "sink": "core/int_issue_unit/slots_39/rrd_valids_5_REG_i_6/I3",
+          "net": "core/int_issue_unit/slots_39/_int_issue_unit_io_iss_valids_3",
+          "fanout": 2,
+          "delay_ns": "1.054",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/int_issue_unit/slots_25/rrd_uops_5_REG_br_mask[19]_i_52/O",
+          "sink": "core/int_issue_unit/slots_30/rrd_uops_5_REG_br_mask[19]_i_60/I3",
+          "net": "core/int_issue_unit/slots_30/_GEN_496",
+          "fanout": 8,
+          "delay_ns": "0.779",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "launch": "dcache/mshrs/mshrs_3/req_addr_reg[28]/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[115][3]/D",
+      "slack_ns": "-6.809",
+      "data_ns": "11.785",
+      "logic_ns": "1.881",
+      "interconnect_ns": "9.904",
+      "logic_levels": 28,
+      "interconnect_percent": "84.0",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 25,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "lsu/Memory[0][60]_i_23/O",
+          "sink": "core/iregfile/regfile_ext/Memory_reg[0][3]_i_24/S",
+          "net": "core/iregfile/regfile_ext/Memory[127][0]_i_19_0",
+          "fanout": 122,
+          "delay_ns": "1.765",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/Memory[127][3]_i_4__0/O",
+          "sink": "lsu/Memory[115][3]_i_3__0/I4",
+          "net": "lsu/Memory[127][3]_i_4__0_n_0",
+          "fanout": 98,
+          "delay_ns": "1.088",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/fregfile_io_write_ports_1_REG_bits_addr[3]_i_3/O",
+          "sink": "lsu/Memory[0][60]_i_23/I2",
+          "net": "lsu/fregfile_io_write_ports_1_REG_bits_addr[3]_i_3_n_0",
+          "fanout": 15,
+          "delay_ns": "0.801",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "launch": "core/brinfos_0_mispredict_reg/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[50][36]/D",
+      "slack_ns": "-6.805",
+      "data_ns": "11.902",
+      "logic_ns": "1.474",
+      "interconnect_ns": "10.428",
+      "logic_levels": 21,
+      "interconnect_percent": "87.6",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 18,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_22__41/O",
+          "sink": "core/iregfile/regfile_ext/Memory[127][36]_i_178/I4",
+          "net": "core/iregfile/regfile_ext/Memory_reg[127][36]_i_82_0",
+          "fanout": 991,
+          "delay_ns": "1.816",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_1/ALUUnit/Memory[127][36]_i_9/O",
+          "sink": "core/alu_exe_unit_1/ALUUnit/Memory[50][36]_i_6/I2",
+          "net": "core/alu_exe_unit_1/ALUUnit/r_data_0_reg[36]_1",
+          "fanout": 129,
+          "delay_ns": "1.584",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_62/O",
+          "sink": "core/alu_exe_unit_3/ALUUnit/p1_i_22__41/I1",
+          "net": "core/alu_exe_unit_3/ALUUnit/_ALUUnit_io_resp_valid",
+          "fanout": 177,
+          "delay_ns": "1.397",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "launch": "core/brinfos_0_mispredict_reg/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[63][36]/D",
+      "slack_ns": "-6.799",
+      "data_ns": "11.889",
+      "logic_ns": "1.475",
+      "interconnect_ns": "10.414",
+      "logic_levels": 21,
+      "interconnect_percent": "87.6",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 18,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_22__41/O",
+          "sink": "core/iregfile/regfile_ext/Memory[127][36]_i_178/I4",
+          "net": "core/iregfile/regfile_ext/Memory_reg[127][36]_i_82_0",
+          "fanout": 991,
+          "delay_ns": "1.816",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_1/ALUUnit/Memory[127][36]_i_9/O",
+          "sink": "core/alu_exe_unit_1/ALUUnit/Memory[63][36]_i_6/I2",
+          "net": "core/alu_exe_unit_1/ALUUnit/r_data_0_reg[36]_1",
+          "fanout": 129,
+          "delay_ns": "1.607",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/alu_exe_unit_3/ALUUnit/p1_i_62/O",
+          "sink": "core/alu_exe_unit_3/ALUUnit/p1_i_22__41/I1",
+          "net": "core/alu_exe_unit_3/ALUUnit/_ALUUnit_io_resp_valid",
+          "fanout": 177,
+          "delay_ns": "1.397",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "launch": "dcache/mshrs/mshrs_3/req_addr_reg[28]/C",
+      "capture": "core/iregfile/regfile_ext/Memory_reg[121][29]/D",
+      "slack_ns": "-6.795",
+      "data_ns": "11.792",
+      "logic_ns": "1.952",
+      "interconnect_ns": "9.840",
+      "logic_levels": 27,
+      "interconnect_percent": "83.4",
+      "crossings": 0,
+      "hop_status": {
+        "estimated": 24,
+        "routed": 4
+      },
+      "largest_data_hops": [
+        {
+          "driver": "lsu/Memory[127][30]_i_52/O",
+          "sink": "core/iregfile/regfile_ext/Memory_reg[127][29]_i_25/S",
+          "net": "core/iregfile/regfile_ext/Memory[0][15]_i_15_0",
+          "fanout": 122,
+          "delay_ns": "1.539",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/fregfile_io_write_ports_1_REG_bits_addr[3]_i_3/O",
+          "sink": "lsu/Memory[127][30]_i_52/I2",
+          "net": "lsu/fregfile_io_write_ports_1_REG_bits_addr[3]_i_3_n_0",
+          "fanout": 15,
+          "delay_ns": "1.096",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "lsu/Memory[127][29]_i_4__0/O",
+          "sink": "lsu/Memory[121][29]_i_3__0/I4",
+          "net": "lsu/r_data_0_reg[29]",
+          "fanout": 128,
+          "delay_ns": "1.028",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "launch": "frontend/bpd/banked_predictors_0/btb/REG_21_reg/C",
+      "capture": "frontend/tlb/state_reg_1_reg[0]/D",
+      "slack_ns": "-6.794",
+      "data_ns": "11.906",
+      "logic_ns": "1.447",
+      "interconnect_ns": "10.459",
+      "logic_levels": 26,
+      "interconnect_percent": "87.8",
+      "crossings": 1,
+      "hop_status": {
+        "estimated": 25,
+        "routed": 2
+      },
+      "largest_data_hops": [
+        {
+          "driver": "frontend/f3/s2_valid_i_1__0/O",
+          "sink": "frontend/f3/r_refill_tag[26]_i_3/I2",
+          "net": "frontend/f3/s2_valid0",
+          "fanout": 2,
+          "delay_ns": "1.799",
+          "crossing": [
+            [
+              2,
+              1
+            ]
+          ],
+          "status": "estimated"
+        },
+        {
+          "driver": "frontend/bpd/banked_predictors_0/loop/columns_3/ram[348]_i_2/O",
+          "sink": "frontend/bpd/banked_predictors_1/loop/columns_3/ram[172]_i_1/I2",
+          "net": "frontend/bpd/banked_predictors_1/loop/columns_3/_banked_predictors_0_io_resp_f3_3_taken",
+          "fanout": 3,
+          "delay_ns": "1.153",
+          "crossing": [],
+          "status": "estimated"
+        },
+        {
+          "driver": "frontend/f3/r_refill_tag[26]_i_3/O",
+          "sink": "frontend/tlb/state_reg_1[2]_i_3/I0",
+          "net": "frontend/tlb/io_req_valid0",
+          "fanout": 3,
+          "delay_ns": "1.083",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "launch": "core/brinfos_0_mispredict_reg/C",
+      "capture": "dcache/mshrs/respq/ram_ext/Memory_reg_0_3_28_41/RAMF_D1/I",
+      "slack_ns": "-6.792",
+      "data_ns": "11.887",
+      "logic_ns": "1.589",
+      "interconnect_ns": "10.298",
+      "logic_levels": 20,
+      "interconnect_percent": "86.6",
+      "crossings": 2,
+      "hop_status": {
+        "estimated": 21
+      },
+      "largest_data_hops": [
+        {
+          "driver": "dcache/mshrs/lb_read_arb/i_/Memory_reg_0_31_0_13_i_20/O",
+          "sink": "dcache/mshrs/lb_ext/Memory_reg_0_31_98_111/RAMG_D1/RADR0",
+          "net": "dcache/mshrs/lb_ext/Memory_reg_0_31_98_111/ADDRG0",
+          "fanout": 128,
+          "delay_ns": "2.550",
+          "crossing": [
+            [
+              1,
+              2
+            ]
+          ],
+          "status": "estimated"
+        },
+        {
+          "driver": "dcache/mshrs/resp_arb/i_/Memory_reg_0_3_28_41_i_11/O",
+          "sink": "dcache/mshrs/respq/ram_ext/Memory_reg_0_3_28_41/RAMF_D1/I",
+          "net": "dcache/mshrs/respq/ram_ext/Memory_reg_0_3_28_41/DIF1",
+          "fanout": 1,
+          "delay_ns": "1.605",
+          "crossing": [
+            [
+              2,
+              1
+            ]
+          ],
+          "status": "estimated"
+        },
+        {
+          "driver": "core/i___0_i_33__0/O",
+          "sink": "dcache/mshrs/mshrs_3/rpq/i___0_i_11__0/I3",
+          "net": "dcache/mshrs/mshrs_3/rpq/valids_3_i_4__2_0",
+          "fanout": 119,
+          "delay_ns": "1.296",
+          "crossing": [],
+          "status": "estimated"
+        }
+      ]
+    }
+  ],
+  "top160": {
+    "worst": "-6.827",
+    "last": "-6.677",
+    "launches": {
+      "dcache/mshrs/mshrs_3/req_addr_reg[28]/C": 37,
+      "core/brinfos_2_valid_reg/C": 34,
+      "core/brinfos_0_mispredict_reg/C": 29,
+      "core/alu_exe_unit/queue/deq_ptr_value_reg[1]/C": 26,
+      "dcache/mshrs/mshrs_3/state_reg[4]/C": 18,
+      "dcache/s2_req_1_addr_reg[20]/C": 6,
+      "dcache/mshrs/mshrs_0/req_addr_reg[21]/C": 5,
+      "frontend/bpd/banked_predictors_0/btb/REG_21_reg/C": 3,
+      "core/alu_exe_unit_3/DivUnit/div/state_reg[2]/C": 1,
+      "dcache/s2_req_0_addr_reg[14]/C": 1
+    },
+    "capture_subtrees": {
+      "core/iregfile/regfile_ext": 63,
+      "core/rename_stage/busytable": 26,
+      "core/rename_stage/freelist": 18,
+      "dcache/data/array_0_0": 10,
+      "core/FpPipeline/fregfile": 9,
+      "dcache/data/array_3_0": 6,
+      "dcache/data/array_5_0": 4,
+      "dcache/mshrs/respq": 4,
+      "frontend/tlb/state_reg_1_reg[0]": 1,
+      "frontend/tlb/state_reg_1_reg[1]": 1,
+      "frontend/icache/dataArrayB0Way_3": 1,
+      "core/FpPipeline/fregfile_io_write_ports_0_REG_bits_data_reg[50]": 1,
+      "frontend/tlb/state_reg_1_reg[2]": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[22]": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[25]": 1,
+      "core/int_issue_unit/slots_1": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[23]": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[21]": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[24]": 1,
+      "core/int_issue_unit/io_dis_uops_1_ready_REG_reg": 1,
+      "core/int_issue_unit/io_dis_uops_0_ready_REG_reg": 1,
+      "core/int_issue_unit/io_dis_uops_2_ready_REG_reg": 1,
+      "frontend/icache/dataArrayB0Way_2": 1,
+      "dcache/data/array_2_0": 1,
+      "core/FpPipeline/fregfile_io_write_ports_1_bits_data_REG_reg[60]": 1,
+      "dcache/data/array_0_1": 1,
+      "core/int_issue_unit/io_dis_uops_3_ready_REG_reg": 1,
+      "dcache/data/array_6_0": 1
+    },
+    "same_named_endpoints": 12,
+    "same_named_launch_and_end": 0,
+    "matched_slack_delta_ns": {}
+  }
+}

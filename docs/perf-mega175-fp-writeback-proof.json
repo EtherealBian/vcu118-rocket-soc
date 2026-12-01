@@ -1,0 +1,42 @@
+{
+  "scope": "FP leaf only, same externally visible write edge and six async read ports. Combinational readback bypass is added; not routed and not integrated into the running design.",
+  "base_sha256": "90adcc9d3f92cc9528d2a27edb019344f1fc7f222700907df6c0a03008ad3faf",
+  "source_sha256": {
+    "regfile_128x65": "b03b5cdc1a77f009605cbe68225317163926d9e5a9980391ea17b96733053628",
+    "RegisterFileSynthesizable": "68407a0fe70d21faccaf14ffc1780d6dfc3918f6eb6c62f4d73f75bb4b0ae214",
+    "FpPipeline": "8c2d0a086429e94838753654da694a05f7e0e048557426187cb31c727f7fed5b",
+    "FPUExeUnit_1": "01e079a80ce68638fd91e02dcfba777f814fe58dd0aadb7c531ef1b2f77acc8c"
+  },
+  "derived_leaf_sha256": "ae9d2e1c42183aa8bd72474d9a5094d3a66fa8d5e24527708d106bf03416572e",
+  "target": "FP execution unit 1 response -> parent write port 3 -> flat W0",
+  "pending_data_bits": 65,
+  "pending_addr_bits": 7,
+  "pending_control_bits": 2,
+  "simulation": {
+    "edges": 4096,
+    "read_lane_checks": 61452,
+    "all_16_enable_masks_each_of_128_addresses": true,
+    "three_mutants_rejected": true
+  },
+  "proofs": {
+    "candidate": {
+      "initial": "equivalent",
+      "step": "equivalent",
+      "collision": "reachable"
+    },
+    "ignore_collision": {
+      "step": "counterexample"
+    },
+    "no_read_forward": {
+      "step": "counterexample"
+    },
+    "wrong_address": {
+      "step": "counterexample"
+    }
+  },
+  "tools_sha256": {
+    "yosys": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+    "iverilog": "3b6bfe950e42356b73f5a1847457e63822449a90333a8629ce5c7dbd049fc36d",
+    "vvp": "8892455ad451df6460bf010de007857c0fbe9df7ee0c6aa6c999413edd4ae34d"
+  }
+}

@@ -76,3 +76,5 @@ python -B scripts/test-mega-pair-placement-review.py REF_PLACED_DCP REF_LOG FOUR
 另一项保持周期语义的独立候选把分支执行的 64 位比较与 JALR 运算分段，并把误判掩码的合并移到已有采样沿。已验证执行反馈、缓存取消逻辑及完整 ALU/父模块边界，尚无该候选的整核时序或板测结果，见[执行到加载回放的连接实验](perf-mega175-b1-alu-to-lsu.md)。
 
 原主进程在资源耗尽事件附近异常退出。最后完整的四文件布局检查点已重新打开，限时、限内存的独立诊断分支已开始布线，参见[终止证据、跳过的原配方步骤及适用边界](perf-mega175-route-contingency.md)。此时没有布线后成绩。
+
+12 月 1 日从该布局检查点独立读取了 160 个 CPU 建立端点，并针对实际最慢的浮点写回路径派生、验证了单写口候选。见[布局路径与 FP W0 写回实验](perf-mega175-fp-writeback.md)。

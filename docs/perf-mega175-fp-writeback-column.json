@@ -1,0 +1,101 @@
+{
+  "scope": "Single-bit column of a 128-word 6R/4W register file, XCUP logic/FF mapping. Logical depth and pin uses only, not the 65-bit footprint, physical fanout, WNS or CoreMark.",
+  "source_proof_sha256": "c72c62a30fd6e79858382437ee21efb8c86592254fb77f53ee5a2b296786599e",
+  "yosys_sha256": "f58d1dfcbc9b48a81357283e93b53e4c78415f6d28f227f0db34a79f316e6a64",
+  "abc_sha256": "6b6d93004494101bed191ddf29c411df55c50f990d7db56796767a3efbb03b09",
+  "column_source_sha256": {
+    "original": "70ddc2947e126f9529048a767321eecf437107e5469db7fdcde9b153325bdda2",
+    "pending": "38a76666a4416df93e372aa50df316dab07eb18b0879f0e35e97a0a7c7e9a63e"
+  },
+  "cases": {
+    "original": {
+      "primitives": {
+        "FDRE": 128,
+        "LUT2": 550,
+        "LUT3": 9,
+        "LUT4": 5,
+        "LUT5": 133,
+        "LUT6": 603,
+        "MUXF7": 231,
+        "MUXF8": 1
+      },
+      "direct_uses_W0_en": 2,
+      "max_levels": {
+        "late_valid": {
+          "FF_data_or_control": 3,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 128
+        },
+        "late_address": {
+          "FF_data_or_control": 3,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 128
+        },
+        "late_data": {
+          "FF_data_or_control": 2,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 128
+        },
+        "other_writer_inputs": {
+          "FF_data_or_control": 5,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 128
+        },
+        "read_addresses": {
+          "FF_data_or_control": null,
+          "six_async_read_ports": 8,
+          "reachable_capture_FFs": 0
+        },
+        "all_state": {
+          "FF_data_or_control": null,
+          "six_async_read_ports": 8,
+          "reachable_capture_FFs": 0
+        }
+      }
+    },
+    "pending": {
+      "primitives": {
+        "FDRE": 138,
+        "LUT2": 558,
+        "LUT3": 13,
+        "LUT4": 10,
+        "LUT5": 134,
+        "LUT6": 658,
+        "MUXF7": 252
+      },
+      "direct_uses_W0_en": 1,
+      "max_levels": {
+        "late_valid": {
+          "FF_data_or_control": 0,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 1
+        },
+        "late_address": {
+          "FF_data_or_control": 4,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 8
+        },
+        "late_data": {
+          "FF_data_or_control": 0,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 1
+        },
+        "other_writer_inputs": {
+          "FF_data_or_control": 5,
+          "six_async_read_ports": null,
+          "reachable_capture_FFs": 129
+        },
+        "read_addresses": {
+          "FF_data_or_control": null,
+          "six_async_read_ports": 7,
+          "reachable_capture_FFs": 0
+        },
+        "all_state": {
+          "FF_data_or_control": 4,
+          "six_async_read_ports": 7,
+          "reachable_capture_FFs": 128
+        }
+      }
+    }
+  }
+}
